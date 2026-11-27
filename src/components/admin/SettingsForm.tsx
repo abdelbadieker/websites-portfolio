@@ -224,7 +224,8 @@ export function SettingsForm({
   const contrast = contrastRatio(s.colors.primary, "#FFFFFF");
   const inkOnPaper = contrastRatio(s.colors.ink, s.colors.paper);
 
-  const save = async () => {
+  /** Saves the draft; returns the server-normalised JSON (or null on failure). */
+  const save = async (): Promise<string | null> => {
     setFormError(null);
     const res = await saveSettingsDraft(s);
     if (!res.ok || !res.data) {
@@ -232,12 +233,13 @@ export function SettingsForm({
       setErrors(res.ok ? {} : (res.fieldErrors ?? {}));
       setFormError(msg);
       toast(msg, "error");
-      return false;
+      return null;
     }
+    const savedNow = JSON.stringify(res.data.settings);
     setErrors({});
     setS(res.data.settings);
-    setSavedJson(JSON.stringify(res.data.settings));
-    return true;
+    setSavedJson(savedNow);
+    return savedNow;
   };
 
   const onSave = async () => {
@@ -259,14 +261,21 @@ export function SettingsForm({
     if (!ok) return;
     setPending("publish");
     try {
-      if (localDirty && !(await save())) return;
+      // Publish exactly what the server saved (not a stale render snapshot).
+      let publishedNow = savedJson;
+      if (localDirty) {
+        const savedNow = await save();
+        if (!savedNow) return;
+        publishedNow = savedNow;
+      }
       const res = await publishConfig("settings");
       if (!res.ok) {
         setFormError(res.error);
         toast(res.error, "error");
         return;
       }
-      setPublishedJson(JSON.stringify(s));
+      setPublishedJson(publishedNow);
+      setSavedJson(publishedNow);
       toast(res.message ?? "تم النشر");
     } finally {
       setPending(null);

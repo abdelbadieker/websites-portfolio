@@ -1,6 +1,6 @@
 # QA report
 
-Date: 2026-11-27 · Environment: Windows 11, Node 26, Next.js 16.2.9 (Turbopack), live Supabase project, built-in browser at 1440×900 and 375×812.
+Date: 2026-11-27 · Environment: Windows 11, Node 26, Next.js 16.2.9 (Turbopack), live Supabase project, built-in browser at 1440×900 / 1024×768 and 375×812. Admin flows tested with a dedicated QA admin account.
 
 ## Summary
 
@@ -12,28 +12,45 @@ Date: 2026-11-27 · Environment: Windows 11, Node 26, Next.js 16.2.9 (Turbopack)
 | Public site — desktop & mobile | ✅ all sections render, RTL correct, no horizontal scroll at 375 px |
 | Contact form | ✅ validation, error display without losing input, successful insert |
 | Database security (RLS) as anonymous visitor | ✅ see table below |
-| Integration API | ✅ 401 without/with wrong token, 200 with token, 422 on invalid body |
+| Integration API | ✅ 401 without/with wrong token, 200 GET, 200 POST upsert, 422 on invalid body |
 | Admin — signed-out protection | ✅ every `/admin/*` route → 307 `/admin/login`; open-redirect attempts neutralised |
-| Admin — signed-in flows | ⚠️ **not executed** — no admin account exists yet (account creation needs your approval) |
+| Admin — signed-in flows | ✅ all tested end to end (below) |
 
 ## Public website
 
-- Hero, projects showcase (3 published real projects, galleries), services, capabilities explorer (5 tabs, feature highlight + what/benefit), identity steps, domain service (ownership + transparent pricing notes), customizer (category, recommended + custom colours, light/dark, desktop/mobile preview), process 01–05, video placeholder, why us + about, FAQ, final CTA, contact + form, footer — verified visually.
+- Hero, projects showcase (3 published real projects, galleries), services, capabilities explorer (5 tabs, feature highlight + what/benefit), identity steps, domain service (ownership + transparent pricing notes), customizer (category, recommended + custom colours, light/dark, desktop/mobile preview), process 01–05, video placeholder/player, why us + about, FAQ, final CTA, contact + form, footer — verified visually.
 - Project detail pages `/projects/nona`, `/projects/younes-kids`, `/projects/frame-it` render with real screenshots; draft project `winnerradar` is not reachable publicly.
-- WhatsApp: no number is configured yet, so every WhatsApp CTA falls back to `#contact` and the floating button is hidden (by design). Link generation (`wa.me/<digits>?text=<Arabic message>`) is centralised in `src/lib/whatsapp.ts`; once a number is published in Settings all CTAs switch automatically.
-- Video: no video uploaded → designed placeholder shown, no fake video. The player (MP4, poster, play overlay, native controls incl. fullscreen, `playsInline` for iOS) appears when `promo_video.is_published` and a file exist.
+- WhatsApp: with no number configured, CTAs fall back to `#contact` and the floating button is hidden (by design). With a (fake) number published, the homepage rendered 25 `wa.me/213…?text=<Arabic message>` links; clearing it removed them all.
 
-## Contact form
+## Admin dashboard (signed in as QA admin, owner role)
 
-1. Name + phone «12» → server returns «يرجى تصحيح الحقول المشار إليها.» with field error «يرجى كتابة رقم هاتف صحيح»; typed values kept; anti-spam timestamp kept.
-2. Valid data → success state; row stored in `leads` with status `new`, source `website_form`, salted IP hash. The test row was deleted afterwards.
+| Flow | Result |
+| --- | --- |
+| Login — wrong password → generic error; correct → `/admin` | ✅ |
+| Overview — real counts (projects published/draft, media, video status, leads), WhatsApp warning | ✅ |
+| Project create with 2 uploaded images + 1 fake PNG | ✅ per-file progress; fake file rejected by magic-byte check and deleted from storage |
+| Set cover, reorder images, set device = mobile, save as draft | ✅ verified in DB |
+| Project preview (draft banner) → publish → public page 404 → 200 and listed on homepage | ✅ |
+| Delete project (confirm dialog; images kept in library) | ✅ |
+| Media details — usage “not used”; replace file (confirm → new file, alt kept, old file deleted) | ✅ |
+| Media delete (unused) → row + storage object removed | ✅ no orphans (rows = objects) |
+| Media delete blocked when in use (usage lists project image + cover; delete disabled) | ✅ |
+| Video: MP4 upload with progress → preview player → poster upload → title/description → publish | ✅ |
+| Public homepage swaps placeholder for player automatically; video plays (`controls`, `playsInline`, no errors) | ✅ |
+| Video delete (confirm) → file removed from storage, unpublished, placeholder back | ✅ |
+| Content: edit → save draft (public unchanged) → `/admin/preview` shows draft (noindex) → publish from banner → public updated | ✅ |
+| Content: “restore default text” for a section (confirm) → publish → public reverted | ✅ |
+| Settings: WhatsApp number normalised (`0500 00 00 00` → `213500000000`), publish with unsaved edits, revert | ✅ |
+| Leads: inbox with status counts, labels, search; detail with attribution (ref/utm); status change logged; note added; CSV export (UTF-8 BOM, Arabic headers); delete (confirm) | ✅ |
+
+All test data (project, images, video, poster, leads, notes, content/settings edits) was removed afterwards; the database is back to the seeded state.
 
 ## Security checks (anonymous publishable key)
 
 | Attempt | Result |
 | --- | --- |
 | Read projects | only the 3 published (draft hidden) |
-| Read media | 36 rows = images of published projects only |
+| Read media | images of published projects only |
 | Read / insert leads | `permission denied for table leads` |
 | Read `site_config.draft` | `permission denied` (published column only) |
 | Read `admin_users` | 0 rows |
@@ -51,35 +68,17 @@ Date: 2026-11-27 · Environment: Windows 11, Node 26, Next.js 16.2.9 (Turbopack)
 | Hero waited for JavaScript before becoming visible (LCP risk) | Hero uses CSS-only entrance animation |
 | React 19 form auto-reset would wipe inputs and the anti-spam timestamp on validation errors | Submit through `onSubmit` + `startTransition` |
 | Admin colour overrides didn't cascade to derived tones | Tokens re-declared on `[data-brand]` |
+| Content/settings editors showed «مسودة غير منشورة» right after publishing (stale render snapshot) | Publish now records exactly the server-saved JSON |
 | Nav wrapped between 1024–1280 px | Desktop nav from `xl`, menu drawer below |
 | Duplicate React keys / long technology labels | Index-based keys, labels trimmed |
 | Hero project chip clipped on phones | Max width + truncation |
 | Deprecated `priority` prop on `next/image` (v16) | Replaced with `preload` |
-
-## Not yet verified (needs an admin account)
-
-Login with real credentials, project create/edit/reorder/publish, screenshot upload & drag reorder, media replace/delete, **video upload → preview → publish → public player**, content/settings draft → preview → publish, lead status/notes/CSV export. The code type-checks, lints and builds; these flows should be exercised once an admin exists (see `docs/ADMIN-GUIDE.md`).
+| Stale Turbopack dev cache returned 404 for `/admin/login` after a route-type regeneration | Not a code issue — fixed by deleting `.next`; noted here in case it recurs |
 
 ## Known limitations
 
 - Multi-step admin writes (project save with images, media replace) are not wrapped in a single transaction; a mid-way failure can leave partial state (re-saving fixes it). Possible follow-up: Postgres RPC functions.
+- An uploaded video that is never saved stays in the library if the admin leaves the page (the «تجاهل الفيديو الجديد» button deletes it).
 - Supabase Free plan: 50 MB max upload (promo video must be compressed — see DEPLOYMENT.md §5) and projects pause after a week of inactivity.
 - Arabic UI only (no FR/EN version of the agency site yet).
-
-## Update — signed-in admin testing (QA admin account, 2026-11-27)
-
-| Flow | Result |
-| --- | --- |
-| Login: wrong password → generic error; correct password → `/admin` | ✅ |
-| Overview: real counts (4 projects: 3 published / 1 draft, media, no video, 0 leads), WhatsApp warning | ✅ |
-| Create project with 2 uploaded images + 1 fake PNG | ✅ images uploaded with per-file progress; fake file rejected by magic-byte check and deleted from storage |
-| Set cover, reorder images, set device = mobile, save as draft | ✅ verified in DB |
-| Project preview (draft banner) → publish → public page 404 → 200 and listed on homepage | ✅ |
-| Delete project (confirm dialog; images kept in library) | ✅ |
-| Media details: usage “not used”, replace file (confirm dialog → new file, alt kept, old file deleted) | ✅ |
-| Media delete (unused) → row + storage object removed, redirect to library | ✅ (44 rows = 44 objects, no orphans) |
-| Delete of an in-use image blocked | ⏳ not finished (browser timed out) |
-| Promo video upload/publish, content & settings publish, leads status/notes/CSV | ⏳ not yet tested |
-
-Test data created during these checks was removed except one unused image ("QA mobile") in the media library — delete it from مكتبة الوسائط.
-The QA admin `qa-admin@portfolio.test` still exists; its password is in the git-ignored `.qa/admin-credentials.local.md`. Delete it or change its password before launch.
+- The QA admin `qa-admin@portfolio.test` still exists (password in the git-ignored `.qa/admin-credentials.local.md`). Delete it or change its password before launch.

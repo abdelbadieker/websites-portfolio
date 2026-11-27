@@ -60,18 +60,20 @@ export function ContentEditor({
     return out;
   }, [value, savedJson, publishedJson]);
 
-  const save = async (): Promise<boolean> => {
+  /** Saves the draft; returns the server-sanitised JSON (or null on failure). */
+  const save = async (): Promise<string | null> => {
     setError(null);
     const res = await saveContentDraft(value);
     if (!res.ok || !res.data) {
       const msg = res.ok ? "تعذر الحفظ" : res.error;
       setError(msg);
       toast(msg, "error");
-      return false;
+      return null;
     }
+    const savedNow = JSON.stringify(res.data.content);
     setValue(res.data.content);
-    setSavedJson(JSON.stringify(res.data.content));
-    return true;
+    setSavedJson(savedNow);
+    return savedNow;
   };
 
   const onSave = async () => {
@@ -93,15 +95,21 @@ export function ContentEditor({
     if (!ok) return;
     setPending("publish");
     try {
-      if (localDirty && !(await save())) return;
+      // Publish exactly what the server saved (not a stale render snapshot).
+      let publishedNow = savedJson;
+      if (localDirty) {
+        const savedNow = await save();
+        if (!savedNow) return;
+        publishedNow = savedNow;
+      }
       const res = await publishConfig("content");
       if (!res.ok) {
         setError(res.error);
         toast(res.error, "error");
         return;
       }
-      setPublishedJson(JSON.stringify(value));
-      setSavedJson(JSON.stringify(value));
+      setPublishedJson(publishedNow);
+      setSavedJson(publishedNow);
       toast(res.message ?? "تم النشر");
     } finally {
       setPending(null);
