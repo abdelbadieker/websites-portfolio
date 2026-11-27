@@ -65,3 +65,21 @@ Login with real credentials, project create/edit/reorder/publish, screenshot upl
 - Multi-step admin writes (project save with images, media replace) are not wrapped in a single transaction; a mid-way failure can leave partial state (re-saving fixes it). Possible follow-up: Postgres RPC functions.
 - Supabase Free plan: 50 MB max upload (promo video must be compressed — see DEPLOYMENT.md §5) and projects pause after a week of inactivity.
 - Arabic UI only (no FR/EN version of the agency site yet).
+
+## Update — signed-in admin testing (QA admin account, 2026-11-27)
+
+| Flow | Result |
+| --- | --- |
+| Login: wrong password → generic error; correct password → `/admin` | ✅ |
+| Overview: real counts (4 projects: 3 published / 1 draft, media, no video, 0 leads), WhatsApp warning | ✅ |
+| Create project with 2 uploaded images + 1 fake PNG | ✅ images uploaded with per-file progress; fake file rejected by magic-byte check and deleted from storage |
+| Set cover, reorder images, set device = mobile, save as draft | ✅ verified in DB |
+| Project preview (draft banner) → publish → public page 404 → 200 and listed on homepage | ✅ |
+| Delete project (confirm dialog; images kept in library) | ✅ |
+| Media details: usage “not used”, replace file (confirm dialog → new file, alt kept, old file deleted) | ✅ |
+| Media delete (unused) → row + storage object removed, redirect to library | ✅ (44 rows = 44 objects, no orphans) |
+| Delete of an in-use image blocked | ⏳ not finished (browser timed out) |
+| Promo video upload/publish, content & settings publish, leads status/notes/CSV | ⏳ not yet tested |
+
+Test data created during these checks was removed except one unused image ("QA mobile") in the media library — delete it from مكتبة الوسائط.
+The QA admin `qa-admin@portfolio.test` still exists; its password is in the git-ignored `.qa/admin-credentials.local.md`. Delete it or change its password before launch.
