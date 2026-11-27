@@ -1,0 +1,155 @@
+{
+  "slug": "nona",
+  "type": "website",
+  "name": "NONA",
+  "title_ar": "متجر نونا للأزياء النسائية",
+  "category": "ecommerce",
+  "category_ar": "متجر إلكتروني",
+  "source_paths": [
+    "C:\\Users\\abdel\\Downloads\\NONA-main\\NONA-github",
+    "C:\\Users\\abdel\\Downloads\\NONA-main\\NONA-main"
+  ],
+  "repo_url": "https://github.com/abdelbadieker/NONA",
+  "live_url": "https://nona-one.vercel.app/ar",
+  "live_url_verified": true,
+  "technologies": [
+    "Next.js 16 (App Router, Server Actions)",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS v4",
+    "Supabase (PostgreSQL, Auth, Storage, Row Level Security)",
+    "Zod",
+    "Vercel (hosting + Analytics)",
+    "Vitest + PGlite (unit and database tests)"
+  ],
+  "languages": ["ar", "fr", "en"],
+  "summary_en": "Mobile-first online store for women's fashion (lingerie, dresses, robes, shoes, accessories) in Algeria, live on Vercel. Customers order without an account and pay cash on delivery, with delivery fees calculated per wilaya for home or stop-desk delivery. A full staff admin covers orders and stock, products, discounts, reviews, abandoned-checkout leads, a homepage section builder and ad landing pages, plus Meta/TikTok/GA tracking.",
+  "description_ar": "متجر إلكتروني متكامل للأزياء النسائية في الجزائر، مصمَّم للهاتف أولاً ويعمل بالعربية والفرنسية والإنجليزية. تطلب الزبونة بسهولة دون إنشاء حساب وتدفع عند الاستلام، مع حساب تكلفة التوصيل تلقائياً حسب الولاية ونوع التوصيل. ويحصل صاحب المتجر على لوحة تحكم كاملة لإدارة الطلبيات والمخزون والمنتجات والتخفيضات، وصفحات هبوط مخصصة للإعلانات.",
+  "features": [
+    {
+      "title_ar": "الدفع عند الاستلام دون حساب",
+      "title_en": "Guest checkout with cash on delivery",
+      "description_ar": "نموذج طلب بسيط يطلب الاسم والهاتف والولاية والعنوان فقط، والدفع نقداً عند الاستلام.",
+      "evidence": "src/components/checkout/CheckoutForm.tsx; src/app/[lang]/(storefront)/checkout/page.tsx"
+    },
+    {
+      "title_ar": "التوصيل إلى الولايات بسعر لكل ولاية",
+      "title_en": "Per-wilaya delivery fees, home or stop-desk",
+      "description_ar": "اختيار التوصيل إلى المنزل أو إلى المكتب، مع أسعار توصيل يعدّلها صاحب المتجر لكل ولاية.",
+      "evidence": "src/components/admin/DeliveryFeesEditor.tsx; src/app/[lang]/(storefront)/shipping/page.tsx; supabase/seed.sql"
+    },
+    {
+      "title_ar": "ثلاث لغات مع دعم كامل للعربية",
+      "title_en": "Arabic (RTL, default), French and English",
+      "description_ar": "الموقع بالعربية من اليمين إلى اليسار افتراضياً، مع نسختين بالفرنسية والإنجليزية ومبدّل للغة.",
+      "evidence": "src/i18n/config.ts; src/i18n/dictionaries/ar.ts; src/components/layout/LanguageSwitcher.tsx"
+    },
+    {
+      "title_ar": "سلة مشتريات بأسعار يحسبها الخادم",
+      "title_en": "Cart with server-side pricing",
+      "description_ar": "الأسعار والمجموع وتكلفة التوصيل تُحسب في قاعدة البيانات، فلا يمكن التلاعب بها من المتصفح.",
+      "evidence": "src/lib/cart.ts; src/app/[lang]/(storefront)/cart/page.tsx; supabase/migrations/0004_commerce_core.sql"
+    },
+    {
+      "title_ar": "صفحة منتج بالمقاسات والألوان",
+      "title_en": "Product page with size and colour variants",
+      "description_ar": "اختيار المقاس واللون مع عرض المخزون المتوفر، ومعرض صور مع تكبير، وزر «اطلبيه الآن» المباشر.",
+      "evidence": "src/components/product/ProductPurchase.tsx; src/components/product/ProductGallery.tsx; src/lib/variants.ts"
+    },
+    {
+      "title_ar": "تتبّع الطلب والمفضلة والبحث",
+      "title_en": "Order tracking, wishlist and search",
+      "description_ar": "تتبّع الطلبية برقمها ورقم الهاتف، وقائمة مفضلة، وبحث وترتيب وتصفية حسب الفئة.",
+      "evidence": "src/app/[lang]/(storefront)/track/page.tsx; src/app/[lang]/(storefront)/wishlist/page.tsx; src/app/[lang]/(storefront)/search/page.tsx; src/components/shop/SortSelect.tsx"
+    },
+    {
+      "title_ar": "إدارة الطلبيات وربطها بالمخزون",
+      "title_en": "Order pipeline that drives stock",
+      "description_ar": "تأكيد الطلبية يُنقص المخزون، والإلغاء أو الإرجاع يعيده تلقائياً، مع أسباب الإلغاء والإرجاع.",
+      "evidence": "src/app/[lang]/admin/(panel)/orders/page.tsx; src/components/admin/OrderStatusControl.tsx; src/lib/actions/orders.ts; src/app/[lang]/admin/(panel)/reasons/page.tsx"
+    },
+    {
+      "title_ar": "إدارة المنتجات والمخزون",
+      "title_en": "Products and inventory management",
+      "description_ar": "إضافة المنتجات بالصور والمقاسات والألوان، وتعديل الكميات من صفحة مخزون مستقلة.",
+      "evidence": "src/app/[lang]/admin/(panel)/products/new/page.tsx; src/components/admin/ProductForm.tsx; src/app/[lang]/admin/(panel)/inventory/page.tsx; src/lib/upload.ts"
+    },
+    {
+      "title_ar": "أكواد التخفيض",
+      "title_en": "Discount codes",
+      "description_ar": "إنشاء أكواد تخفيض من لوحة التحكم والتحقق منها عند إتمام الطلب.",
+      "evidence": "src/app/[lang]/admin/(panel)/discounts/page.tsx; src/components/admin/DiscountForm.tsx; src/lib/actions/discounts.ts"
+    },
+    {
+      "title_ar": "تقييمات الزبائن مع المراجعة",
+      "title_en": "Customer reviews with moderation",
+      "description_ar": "تترك الزبونة تقييمها، ولا يظهر إلا بعد موافقة الإدارة.",
+      "evidence": "src/components/reviews/ReviewsSection.tsx; src/components/reviews/ReviewForm.tsx; src/app/[lang]/admin/(panel)/reviews/page.tsx"
+    },
+    {
+      "title_ar": "صفحات هبوط للإعلانات",
+      "title_en": "Product landing pages for ads",
+      "description_ar": "صفحة مخصصة لكل منتج معلَن عنه، فيها نموذج طلب مباشر وزر طلب ثابت.",
+      "evidence": "src/app/[lang]/lp/[slug]/page.tsx; src/components/landing/LandingOrderForm.tsx; src/components/landing/StickyCta.tsx; supabase/migrations/0006_landing_pages.sql"
+    },
+    {
+      "title_ar": "تصميم الصفحة الرئيسية من لوحة التحكم",
+      "title_en": "Homepage section builder (draft, preview, publish)",
+      "description_ar": "إضافة أقسام الصفحة الرئيسية وترتيبها وإخفاؤها ومعاينتها قبل النشر، وتعديل الألوان والإعلان العلوي.",
+      "evidence": "src/components/admin/HomeBuilder.tsx; src/lib/sections.ts; src/app/[lang]/(storefront)/preview/home/page.tsx; src/components/admin/AppearanceForm.tsx"
+    },
+    {
+      "title_ar": "استرجاع الطلبيات غير المكتملة وحظر الأرقام",
+      "title_en": "Abandoned-checkout leads and phone blocklist",
+      "description_ar": "حفظ بيانات من بدأ الطلب ولم يكمله للاتصال به، وحظر أرقام الهواتف المزعجة.",
+      "evidence": "src/lib/actions/leads.ts; src/app/[lang]/admin/(panel)/leads/page.tsx; supabase/migrations/0004_commerce_core.sql"
+    },
+    {
+      "title_ar": "صلاحيات الموظفين وسجل العمليات",
+      "title_en": "Staff roles, permissions and audit log",
+      "description_ar": "لكل موظف دور وصلاحيات محددة، وكل عملية في لوحة التحكم تُسجَّل، مع تصدير الطلبيات والزبائن بصيغة CSV.",
+      "evidence": "src/lib/permissions.ts; src/app/[lang]/admin/(panel)/staff/page.tsx; src/app/[lang]/admin/(panel)/audit/page.tsx; src/app/api/admin/export/[kind]/route.ts"
+    },
+    {
+      "title_ar": "تتبّع الإعلانات على فيسبوك وتيك توك",
+      "title_en": "Meta Pixel + Conversions API, TikTok Pixel, GA4 and product feed",
+      "description_ar": "قياس الزيارات والطلبيات لحملات فيسبوك وتيك توك، مع ملف منتجات للإعلانات الديناميكية.",
+      "evidence": "src/components/marketing/MetaPixel.tsx; src/lib/meta-capi.ts; src/components/marketing/TikTokPixel.tsx; src/components/marketing/GoogleAnalytics.tsx; src/app/api/meta-feed/route.ts"
+    },
+    {
+      "title_ar": "تهيئة لمحركات البحث",
+      "title_en": "SEO: sitemap, robots and product structured data",
+      "description_ar": "خريطة موقع بثلاث لغات وبيانات منظمة للمنتجات لتحسين الظهور في نتائج البحث.",
+      "evidence": "src/app/sitemap.ts; src/app/robots.ts; src/app/[lang]/(storefront)/product/[slug]/page.tsx"
+    }
+  ],
+  "client_name": null,
+  "strongest_design_elements": [
+    "Clean feminine identity: white, blush pink and gold with Cairo for Arabic and Inter for Latin (src/app/globals.css, src/lib/fonts.ts)",
+    "Hero with a large rounded product card showing name and price, plus trust chips (COD, delivery to all wilayas, exchange)",
+    "Phone-first layout with an app-style bottom navigation bar (home, shop, search, wishlist, cart)",
+    "Product page with large photo gallery, colour swatches, clear 'order now' and 'add to cart' buttons, and delivery/exchange reassurance box",
+    "Real product photography on a consistent neutral background makes the shop grid look uniform",
+    "Two-column checkout with a sticky order summary and a discount-code field"
+  ],
+  "screenshots": [
+    { "file": "screenshots/desktop-home.png", "device": "desktop", "page": "/ar", "caption_ar": "الصفحة الرئيسية لمتجر نونا", "is_cover": true },
+    { "file": "screenshots/desktop-home-full.png", "device": "desktop", "page": "/ar", "caption_ar": "الصفحة الرئيسية كاملة: الفئات، المنتجات الجديدة، الأسئلة الشائعة", "is_cover": false },
+    { "file": "screenshots/desktop-shop.png", "device": "desktop", "page": "/ar/shop", "caption_ar": "صفحة المتجر مع التصفية حسب الفئة والترتيب", "is_cover": false },
+    { "file": "screenshots/desktop-product.png", "device": "desktop", "page": "/ar/product/robe-m31t", "caption_ar": "صفحة المنتج: المقاس واللون ومعرض الصور", "is_cover": false },
+    { "file": "screenshots/desktop-cart.png", "device": "desktop", "page": "/ar/product/pyjamas-yesx", "caption_ar": "إضافة منتج إلى السلة بعد اختيار المقاس واللون", "is_cover": false },
+    { "file": "screenshots/desktop-cart-page.png", "device": "desktop", "page": "/ar/cart", "caption_ar": "سلة المشتريات", "is_cover": false },
+    { "file": "screenshots/desktop-checkout.png", "device": "desktop", "page": "/ar/checkout", "caption_ar": "إتمام الطلب: الدفع عند الاستلام واختيار الولاية ونوع التوصيل", "is_cover": false },
+    { "file": "screenshots/desktop-track.png", "device": "desktop", "page": "/ar/track", "caption_ar": "تتبّع الطلبية", "is_cover": false },
+    { "file": "screenshots/desktop-faq.png", "device": "desktop", "page": "/ar/faq", "caption_ar": "الأسئلة الشائعة", "is_cover": false },
+    { "file": "screenshots/desktop-admin-login.png", "device": "desktop", "page": "/ar/admin/login", "caption_ar": "تسجيل الدخول إلى لوحة التحكم", "is_cover": false },
+    { "file": "screenshots/mobile-home.png", "device": "mobile", "page": "/ar", "caption_ar": "الصفحة الرئيسية على الهاتف", "is_cover": false },
+    { "file": "screenshots/mobile-home-scroll-1.png", "device": "mobile", "page": "/ar", "caption_ar": "التسوق حسب الفئة على الهاتف", "is_cover": false },
+    { "file": "screenshots/mobile-home-scroll-2.png", "device": "mobile", "page": "/ar", "caption_ar": "المنتجات الجديدة على الهاتف", "is_cover": false },
+    { "file": "screenshots/mobile-product.png", "device": "mobile", "page": "/ar/product/robe-m31t", "caption_ar": "صفحة المنتج على الهاتف", "is_cover": false },
+    { "file": "screenshots/mobile-product-scroll-1.png", "device": "mobile", "page": "/ar/product/robe-m31t", "caption_ar": "اختيار المقاس واللون على الهاتف", "is_cover": false },
+    { "file": "screenshots/mobile-shop.png", "device": "mobile", "page": "/ar/shop", "caption_ar": "المتجر على الهاتف", "is_cover": false }
+  ],
+  "ran_locally": false,
+  "notes": "Screenshots taken from the live production site on 2026-11-26 (Edge, tracking/analytics requests blocked so the owner's stats were not affected; nothing submitted, one item added to the browser-only cart to show the cart and checkout pages). Three copies exist: NONA-github (has the GitHub remote) and NONA-main are identical in source (same 14 upgrade commits, only next-env.d.ts differs); NONA-main-original-backup is the older original download without the cart/track/FAQ/contact pages and most admin sections. Treated as ONE project. Git history starts 2026-06-18 (original build) with a large upgrade on 2026-10-29 to 2026-11-02. The live home page and desktop-home-full.png show one 5-star review whose text is 'test' signed 'abdelbadie' (a test entry); avoid desktop-home-full.png or crop it, and consider asking the owner to delete that review. Category tiles on the home page have no images (plain pink tiles). Product data and photos are the live store's real catalogue (15 products); the footer shows a store address in Bouira. Nothing in the source says whether NONA is a client or the user's own store, so client_name is null. README mentions optional Google login for customers; that is NOT in the current code and was excluded. The admin panel was not opened (no sign-in), so admin features are verified from source code only. Docs say admin screens and real order submission were not smoke-tested by the owner yet. An earlier, separate AI-generated concept of NONA (Vite + React, English, from designarena.ai) exists in Documents and is NOT this project."
+}

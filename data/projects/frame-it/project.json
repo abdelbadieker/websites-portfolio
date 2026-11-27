@@ -1,0 +1,96 @@
+{
+  "slug": "frame-it",
+  "type": "brand-identity",
+  "name": "FRAME IT — Brand Identity System v2.0",
+  "title_ar": "الهوية البصرية لـ FRAME IT للإنتاج الإبداعي",
+  "category": "other",
+  "category_ar": "هوية بصرية",
+  "source_paths": [
+    "C:\\Users\\abdel\\Downloads\\FRAME-IT_Brand-Identity_v2\\FRAME-IT_Brand-Identity_v2",
+    "C:\\Users\\abdel\\Downloads\\FRAME-IT_Brand-Identity_v2.zip"
+  ],
+  "repo_url": null,
+  "live_url": null,
+  "live_url_verified": false,
+  "technologies": [
+    "SVG (editable vector templates)",
+    "PNG exports",
+    "HTML/CSS brand-guidelines source rendered to PDF",
+    "Colour swatch files (ASE, GPL, CSS, JSON)",
+    "MP4 / ProRes 4444 logo animation"
+  ],
+  "languages": ["ar", "fr", "en"],
+  "summary_en": "Complete brand identity system (v2.0, November 2026) for FRAME IT, an Algerian creative production brand (films, campaigns, event coverage, social content). It includes brand strategy and verbal identity, a redesigned 'Corner & It' logo with construction grid and 30 vector lockups, colour palette and typography (Inter + IBM Plex Sans Arabic), graphic system, social-media templates, video branding (logo animation, lower thirds, end cards), stationery and a 45-page brand-guidelines PDF.",
+  "description_ar": "هوية بصرية متكاملة لعلامة FRAME IT المتخصصة في الإنتاج الإبداعي (أفلام، حملات، تغطية فعاليات ومحتوى للتواصل الاجتماعي). تشمل استراتيجية العلامة، وشعاراً بنظام بناء هندسي دقيق بثلاثين نسخة، ولوحة ألوان وخطوطاً عربية ولاتينية، وقوالب جاهزة لإنستغرام، وتحريكاً للشعار، والمطبوعات من بطاقة العمل إلى الفاتورة، ودليل استخدام من 45 صفحة.",
+  "features": [
+    {
+      "title_ar": "شعار بنظام بناء هندسي",
+      "title_en": "Logo on an 18-unit construction grid",
+      "description_ar": "زاوية إطار ونقطة تُقرأ معاً كحرف F، مع قواعد المسافات والحد الأدنى للحجم.",
+      "evidence": "02_Logo/Guides/FRAME-IT_07_symbol-construction.png; 02_Logo/Guides/FRAME-IT_09_clear-space-and-minimum-size.png"
+    },
+    {
+      "title_ar": "30 نسخة من الشعار",
+      "title_en": "30 vector lockups + app/favicon icons",
+      "description_ar": "أفقي وعمودي ورمز وكتابة، بالألوان والأبيض والأسود، بالإنجليزية والفرنسية.",
+      "evidence": "02_Logo/SVG (30 files); 02_Logo/PNG; 02_Logo/Icon-small"
+    },
+    {
+      "title_ar": "دراسة واختيار الاتجاه",
+      "title_en": "Documented redesign: five directions, evaluation, colour check",
+      "description_ar": "خمسة اتجاهات مرسومة للشعار مع تقييم ومقارنة قبل اختيار التصميم النهائي.",
+      "evidence": "02_Logo/Direction-Exploration; 02_Logo/Guides/FRAME-IT_03_five-directions.png; 02_Logo/Guides/FRAME-IT_05_evaluation.png"
+    },
+    {
+      "title_ar": "لوحة ألوان وخطوط عربية ولاتينية",
+      "title_en": "Colour palette and Arabic/Latin typography",
+      "description_ar": "ألوان بنفسجية مع أصفر مضيء وقيم HEX وRGB وCMYK، وخط IBM Plex Sans Arabic للعربية.",
+      "evidence": "03_Colour/FRAME-IT_selected-palette.png; 03_Colour/frameit-colours.ase; 04_Typography/FRAME-IT_type-specimen_arabic.png"
+    },
+    {
+      "title_ar": "قوالب التواصل الاجتماعي",
+      "title_en": "Social media kit",
+      "description_ar": "صورة الحساب، أغلفة القصص المميزة، 12 قالب منشور، 6 أغلفة ريلز و7 قصص.",
+      "evidence": "06_Social-Media/03_Post-Templates; 06_Social-Media/00_Overview/FRAME-IT_post-templates-overview.png"
+    },
+    {
+      "title_ar": "هوية الفيديو",
+      "title_en": "Video branding: logo animation, lower thirds, end cards, subtitles",
+      "description_ar": "تحريك للشعار بمقاسين، وعلامة مائية، وأشرطة أسماء، وبطاقات ختام وأنماط ترجمة.",
+      "evidence": "07_Video-Branding/01_Logo-Animation/FRAME-IT_logo-animation_1920x1080_25fps_night.mp4; 07_Video-Branding/03_Lower-Thirds-and-Nameplates"
+    },
+    {
+      "title_ar": "المطبوعات والوثائق",
+      "title_en": "Stationery and business documents",
+      "description_ar": "بطاقة عمل، ورق رسمي، فاتورة، غلاف عرض، توقيع بريد إلكتروني.",
+      "evidence": "08_Applications/01_Business-Card; 08_Applications/03_Invoice; 08_Applications/07_Email-Signature"
+    },
+    {
+      "title_ar": "دليل استخدام الهوية",
+      "title_en": "45-page brand guidelines",
+      "description_ar": "مرجع كامل لاستخدام الشعار والألوان والخطوط والقوالب.",
+      "evidence": "09_Brand-Guidelines/FRAME-IT_Brand-Guidelines.pdf"
+    }
+  ],
+  "client_name": null,
+  "strongest_design_elements": [
+    "Simple, ownable symbol (frame corner + dot reading as F) with a precise construction grid",
+    "Bold purple / night / ultraviolet palette with a bright 'Lumière' yellow accent",
+    "Consistent Instagram feed system that mixes purple, yellow and bone tiles",
+    "Professional stationery set (letterhead, invoice in French, proposal cover, business card)"
+  ],
+  "screenshots": [
+    { "file": "screenshots/mockup-stationery.png", "device": "desktop", "page": "08_Applications/08_Mockups-demonstration-only/FRAME-IT_mockup_stationery.png", "caption_ar": "المطبوعات: ورق رسمي، فاتورة، غلاف عرض، بطاقة عمل", "is_cover": true },
+    { "file": "screenshots/mockup-screens-and-social.png", "device": "desktop", "page": "08_Applications/08_Mockups-demonstration-only/FRAME-IT_mockup_screens-and-social.png", "caption_ar": "العروض التقديمية والتوقيع والمنشورات", "is_cover": false },
+    { "file": "screenshots/mockup-instagram.png", "device": "desktop", "page": "08_Applications/08_Mockups-demonstration-only/FRAME-IT_mockup_instagram-profile-and-feed.png", "caption_ar": "حساب إنستغرام وتناسق المنشورات", "is_cover": false },
+    { "file": "screenshots/social-post-templates.png", "device": "desktop", "page": "06_Social-Media/00_Overview/FRAME-IT_post-templates-overview.png", "caption_ar": "قوالب منشورات التواصل الاجتماعي", "is_cover": false },
+    { "file": "screenshots/palette.png", "device": "desktop", "page": "03_Colour/FRAME-IT_selected-palette.png", "caption_ar": "لوحة الألوان", "is_cover": false },
+    { "file": "screenshots/symbol-construction.png", "device": "desktop", "page": "02_Logo/Guides/FRAME-IT_07_symbol-construction.png", "caption_ar": "بناء الرمز على شبكة من 18 وحدة", "is_cover": false },
+    { "file": "screenshots/logo-directions.png", "device": "desktop", "page": "02_Logo/Guides/FRAME-IT_03_five-directions.png", "caption_ar": "خمسة اتجاهات مدروسة للشعار", "is_cover": false },
+    { "file": "screenshots/type-specimen-arabic.png", "device": "desktop", "page": "04_Typography/FRAME-IT_type-specimen_arabic.png", "caption_ar": "الخط العربي للهوية", "is_cover": false },
+    { "file": "screenshots/logo-primary.png", "device": "desktop", "page": "02_Logo/PNG/FRAME-IT_logo-primary-horizontal_fullcolor_1200px.png", "caption_ar": "الشعار الأساسي", "is_cover": false },
+    { "file": "screenshots/logo-primary-reverse.png", "device": "desktop", "page": "02_Logo/PNG/FRAME-IT_logo-primary-horizontal_fullcolor-reverse_1200px.png", "caption_ar": "الشعار على خلفية داكنة", "is_cover": false }
+  ],
+  "ran_locally": false,
+  "notes": "Not a website: these 'screenshots' are copies of the package's own exported PNG boards and mockups (originals untouched). FRAME IT appears to be the user's own creative-production brand: a Claude transcript refers to 'our frame it instagram called @frame_it.dz'; no client is named, so client_name is null. The package's own README says mockups are demonstrations, contacts/city/legal identifiers/imagery are placeholders (e.g. '[Nom du client]', 'yourwebsite.dz', '+213 000 00 00 00' are visible in the mockups), the Arabic specimen is rendered in a fallback face, no trademark search was done, and the Dribbble review is research. logo-primary.png / logo-primary-reverse.png have transparent backgrounds. Related FRAME IT items not copied: a first Instagram reel ('11_Reel-01_Your-World', HTML-based video generator + MP4 renders), and two Arabic PDFs in 12_Print and Downloads (Ecomate meeting plan, growth guide)."
+}

@@ -1,0 +1,115 @@
+{
+  "slug": "winnerradar",
+  "type": "website",
+  "name": "WinnerRadar",
+  "title_ar": "منصة WinnerRadar لاكتشاف المنتجات الرابحة",
+  "category": "other",
+  "category_ar": "منصة ويب (SaaS)",
+  "source_paths": [
+    "C:\\Users\\abdel\\Desktop\\spytool"
+  ],
+  "repo_url": "https://github.com/abdelbadiekertimi1212-max/spytool",
+  "live_url": null,
+  "live_url_verified": false,
+  "technologies": [
+    "Next.js 14 (App Router)",
+    "React 18",
+    "TypeScript",
+    "Tailwind CSS v3",
+    "Supabase (PostgreSQL, Auth, Storage, RLS)",
+    "next-intl",
+    "Recharts",
+    "Playwright (scraping engine)",
+    "Groq AI",
+    "Resend",
+    "Chargily Pay V2",
+    "Upstash Redis",
+    "pg-boss",
+    "GitHub Actions",
+    "Docker",
+    "Vitest"
+  ],
+  "languages": ["ar", "fr", "en"],
+  "summary_en": "Subscription SaaS web app ('spy tool') for Algerian cash-on-delivery e-commerce sellers: it tracks stock depletion on Shopify, YouCan and Storeino stores and cross-checks active Meta Ad Library campaigns to surface products that are actually selling. It has a public trilingual landing page with DZD pricing (Starter 1 500, Pro 3 500, Agency 9 000 DA/month, 7-day trial) and Chargily (Edahabia/CIB) billing, and a logged-in dashboard with a winners feed, product and store analytics, ads library, market insights and a leads CRM with AI outreach. This is the user's own product, not a client website.",
+  "description_ar": "منصة اشتراك على الويب موجّهة لتجار الدفع عند الاستلام في الجزائر، تكشف المنتجات التي تُباع فعلاً بقياس نفاد المخزون في المتاجر الإلكترونية ومطابقته مع الإعلانات النشطة على فيسبوك وإنستغرام. تضم صفحة تعريفية بثلاث لغات وأسعاراً بالدينار الجزائري مع الدفع بالذهبية وCIB، ولوحة تحكم لتحليل المنتجات والمتاجر المنافسة والإعلانات واتجاهات السوق.",
+  "features": [
+    {
+      "title_ar": "صفحة تعريفية مع أسعار بالدينار",
+      "title_en": "Landing page with DZD pricing tiers and 7-day trial",
+      "description_ar": "صفحة تشرح طريقة العمل والمميزات، وثلاث باقات اشتراك بالدينار الجزائري مع تجربة مجانية.",
+      "evidence": "app/[locale]/page.tsx; lib/billing.ts"
+    },
+    {
+      "title_ar": "الدفع الإلكتروني بالذهبية وCIB",
+      "title_en": "Chargily Pay billing (Edahabia / CIB) with signed webhook",
+      "description_ar": "اشتراكات مدفوعة عبر Chargily مع تحقق آمن من إشعارات الدفع.",
+      "evidence": "lib/chargily.ts; app/api/webhooks/chargily/route.ts; app/[locale]/dashboard/billing/page.tsx"
+    },
+    {
+      "title_ar": "قائمة المنتجات الرابحة",
+      "title_en": "Winners feed with filters, sorting, pagination and CSV export",
+      "description_ar": "تصفية حسب المنصة والمجال وسرعة البيع والإعلانات، وتصدير النتائج.",
+      "evidence": "app/[locale]/dashboard/page.tsx; components/dashboard/winner-feed.tsx; components/dashboard/feed-filters.tsx; lib/catalog/export.ts"
+    },
+    {
+      "title_ar": "تحليل المنتج",
+      "title_en": "Product page: stock-history chart, estimated revenue, margin calculator",
+      "description_ar": "منحنى المخزون عبر الزمن، والإيرادات المقدّرة، وحاسبة هامش الربح.",
+      "evidence": "app/[locale]/dashboard/products/[id]/page.tsx; components/dashboard/stock-chart.tsx; components/dashboard/margin-calculator.tsx"
+    },
+    {
+      "title_ar": "التجسس على المتاجر المنافسة",
+      "title_en": "Store spy",
+      "description_ar": "أكثر منتجات أي منافس مبيعاً وإعلاناته الجارية ومدة حملاته.",
+      "evidence": "app/[locale]/dashboard/stores/[id]/page.tsx"
+    },
+    {
+      "title_ar": "مكتبة الإعلانات وتحليلات السوق",
+      "title_en": "Ads library and market insights",
+      "description_ar": "تصفح الإعلانات النشطة، وحصص المنصات وشرائح الأسعار والمجالات الأكثر نشاطاً.",
+      "evidence": "app/[locale]/dashboard/ads/page.tsx; app/[locale]/dashboard/market/page.tsx; components/dashboard/analytics-charts.tsx"
+    },
+    {
+      "title_ar": "قاعدة عملاء مع رسائل بالذكاء الاصطناعي",
+      "title_en": "Leads CRM with AI-written outreach and email sending",
+      "description_ar": "تقييم المتاجر كعملاء محتملين وكتابة رسائل تواصل بالذكاء الاصطناعي وإرسالها بالبريد.",
+      "evidence": "app/[locale]/dashboard/leads/page.tsx; components/dashboard/outreach-modal.tsx; app/api/outreach/route.ts"
+    },
+    {
+      "title_ar": "محرك جمع بيانات آلي",
+      "title_en": "Automated data engine every 6 hours",
+      "description_ar": "مسح المتاجر والمخزون ومكتبة إعلانات ميتا تلقائياً كل ست ساعات.",
+      "evidence": ".github/workflows/engine.yml; scripts/scrape-inventory.ts; scripts/fetch-ads.ts"
+    },
+    {
+      "title_ar": "حسابات المستخدمين",
+      "title_en": "Email/password accounts with confirmation and password reset",
+      "description_ar": "تسجيل ودخول وتأكيد البريد واستعادة كلمة المرور.",
+      "evidence": "app/[locale]/login/page.tsx; app/[locale]/reset-password/page.tsx; components/auth/login-form.tsx"
+    },
+    {
+      "title_ar": "ثلاث لغات",
+      "title_en": "Arabic (RTL, default), French and English",
+      "description_ar": "الواجهة كاملة بالعربية والفرنسية والإنجليزية.",
+      "evidence": "messages/ar.json; messages/fr.json; messages/en.json; i18n/routing.ts"
+    }
+  ],
+  "client_name": null,
+  "strongest_design_elements": [
+    "Dark SaaS look with a single green accent and a radar logo mark; strong, short Arabic headline",
+    "Clear three-step 'how it works' cards and six feature cards with icons",
+    "Pricing in Algerian dinars with a highlighted 'most popular' Pro plan and local payment methods named (Edahabia, CIB)",
+    "Clean dark login card matching the landing page"
+  ],
+  "screenshots": [
+    { "file": "screenshots/desktop-home.png", "device": "desktop", "page": "/ar", "caption_ar": "الصفحة التعريفية لمنصة WinnerRadar", "is_cover": true },
+    { "file": "screenshots/desktop-home-full.png", "device": "desktop", "page": "/ar", "caption_ar": "الصفحة التعريفية كاملة: طريقة العمل والمميزات والأسعار", "is_cover": false },
+    { "file": "screenshots/desktop-pricing.png", "device": "desktop", "page": "/ar#pricing", "caption_ar": "باقات الاشتراك بالدينار الجزائري", "is_cover": false },
+    { "file": "screenshots/desktop-login.png", "device": "desktop", "page": "/ar/login", "caption_ar": "صفحة تسجيل الدخول", "is_cover": false },
+    { "file": "screenshots/mobile-home.png", "device": "mobile", "page": "/ar", "caption_ar": "الصفحة التعريفية على الهاتف", "is_cover": false },
+    { "file": "screenshots/mobile-home-scroll-1.png", "device": "mobile", "page": "/ar", "caption_ar": "طريقة العمل على الهاتف", "is_cover": false },
+    { "file": "screenshots/mobile-home-scroll-2.png", "device": "mobile", "page": "/ar", "caption_ar": "المميزات على الهاتف", "is_cover": false }
+  ],
+  "ran_locally": true,
+  "notes": "Folder name is 'spytool'; product name in README and UI is WinnerRadar. It is the user's own SaaS product, not a client website; the orchestrator should decide whether it fits an agency portfolio aimed at business owners (category 'other'). No deployed URL was found anywhere (README, .env.example, transcripts). Run locally with 'npx next dev -p 3102' using existing node_modules; there is no .env.local, so only the public pages (landing, login) render. The dashboard (the core of the product) needs a Supabase project and a signed-in subscriber, so NONE of the dashboard features were seen running; they are verified from source code only. The working tree has 45 uncommitted modified files (user's work in progress, Nov 2026); git status was identical before and after the run. Committed history is 2026-06-29 to 2026-07-02. Arabic text on the landing page renders in a system fallback font (the app only loads Geist, a Latin font), which looks less polished than NONA/Younes Kids. A GitHub personal access token appears in plain text in a Claude transcript for this project (not copied here); the user should revoke it."
+}

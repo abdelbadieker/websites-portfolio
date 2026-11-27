@@ -1,0 +1,6 @@
+{
+  "order": ["nona", "younes-kids", "frame-it", "winnerradar"],
+  "draft": ["winnerradar"],
+  "category": { "frame-it": "brand-identity" },
+  "exclude": { "nona": ["screenshots/desktop-home-full.png"] }
+}

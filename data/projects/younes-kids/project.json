@@ -1,0 +1,119 @@
+{
+  "slug": "younes-kids",
+  "type": "website",
+  "name": "Younes Kids",
+  "title_ar": "متجر يونس كيدز لملابس الأطفال",
+  "category": "ecommerce",
+  "category_ar": "متجر إلكتروني",
+  "source_paths": [
+    "C:\\Users\\abdel\\Downloads\\NONA-main\\younes-kids"
+  ],
+  "repo_url": "https://github.com/abdelbadiekertimi1212-max/younes-kids",
+  "live_url": null,
+  "live_url_verified": false,
+  "technologies": [
+    "Next.js 16 (App Router, Server Actions)",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS v4",
+    "Supabase (PostgreSQL, Auth, Storage, Row Level Security)",
+    "Zod",
+    "Vercel (hosting + Analytics)",
+    "Vitest + PGlite (unit and database tests)"
+  ],
+  "languages": ["ar", "fr", "en"],
+  "summary_en": "Online children's clothing store for Algeria (babies to 14 years), built on the NONA commerce platform and re-themed with a playful gold/navy identity around the Younes Kids logo. It adds kids-specific catalogue logic: age-based sizes sorted by age, girls/boys/unisex, a size guide by age and height, and shop filters by category, gender, age group, size, colour, price and stock. It keeps NONA's cash-on-delivery checkout, per-wilaya delivery, trilingual storefront and full staff admin, and adds username login with a 'my account' page for staff.",
+  "description_ar": "متجر إلكتروني لملابس الأطفال من الولادة حتى 14 سنة، بهوية مرحة وألوان زاهية مستوحاة من شعار يونس كيدز. يجد الأولياء بسهولة المقاس المناسب بفضل مقاسات مرتبة حسب العمر ودليل مقاسات حسب العمر والطول، وتصفية حسب الفئة والجنس والعمر والسعر. الطلب دون حساب والدفع عند الاستلام مع التوصيل إلى الولايات، ولوحة تحكم كاملة لإدارة الطلبيات والمخزون.",
+  "features": [
+    {
+      "title_ar": "مقاسات حسب عمر الطفل",
+      "title_en": "Age-based sizes sorted by age",
+      "description_ar": "مقاسات من 0-3 أشهر حتى 14 سنة، ومقاسات أحذية من 16 إلى 38، مرتبة تلقائياً حسب العمر.",
+      "evidence": "src/lib/kids.ts"
+    },
+    {
+      "title_ar": "دليل المقاسات حسب العمر والطول",
+      "title_en": "Size guide by age and height",
+      "description_ar": "جدول يساعد الأولياء على اختيار المقاس المناسب حسب طول الطفل وعمره، داخل صفحة المنتج.",
+      "evidence": "src/app/[lang]/(storefront)/product/[slug]/page.tsx; src/lib/kids.ts"
+    },
+    {
+      "title_ar": "تصفية متقدمة في المتجر",
+      "title_en": "Shop filters: category, gender, age group, size, colour, price, in stock",
+      "description_ar": "تصفية المنتجات حسب الفئة وبنات/أولاد والفئة العمرية والمقاس واللون والسعر والمتوفر فقط، مع روابط قابلة للمشاركة.",
+      "evidence": "src/app/[lang]/(storefront)/shop/page.tsx"
+    },
+    {
+      "title_ar": "تصنيف بنات وأولاد",
+      "title_en": "Girls / boys / unisex product field",
+      "description_ar": "كل منتج مصنّف للبنات أو للأولاد أو للجنسين لتسهيل البحث.",
+      "evidence": "supabase/migrations/0007_kids_accounts.sql; src/components/admin/ProductForm.tsx"
+    },
+    {
+      "title_ar": "شارات جديد ونفاد الكمية",
+      "title_en": "New, promo and sold-out badges",
+      "description_ar": "شارات واضحة على بطاقات المنتجات تبيّن الجديد والتخفيض ونفاد الكمية.",
+      "evidence": "src/components/product/ProductCard.tsx"
+    },
+    {
+      "title_ar": "الدفع عند الاستلام والتوصيل للولايات",
+      "title_en": "Guest COD checkout with per-wilaya delivery",
+      "description_ar": "طلب دون حساب، ودفع عند الاستلام، وتكلفة توصيل حسب الولاية للمنزل أو المكتب.",
+      "evidence": "src/components/checkout/CheckoutForm.tsx; src/components/admin/DeliveryFeesEditor.tsx"
+    },
+    {
+      "title_ar": "ثلاث لغات",
+      "title_en": "Arabic (RTL, default), French and English",
+      "description_ar": "واجهة بالعربية افتراضياً مع الفرنسية والإنجليزية.",
+      "evidence": "src/i18n/config.ts; src/i18n/kids.ts"
+    },
+    {
+      "title_ar": "لوحة تحكم كاملة",
+      "title_en": "Full staff admin (orders, products, inventory, discounts, reviews, leads)",
+      "description_ar": "إدارة الطلبيات المرتبطة بالمخزون، والمنتجات، والتخفيضات، والتقييمات، والطلبيات غير المكتملة.",
+      "evidence": "src/app/[lang]/admin/(panel)/orders/page.tsx; src/app/[lang]/admin/(panel)/products/page.tsx; src/app/[lang]/admin/(panel)/inventory/page.tsx; src/app/[lang]/admin/(panel)/leads/page.tsx"
+    },
+    {
+      "title_ar": "دخول الموظفين باسم مستخدم",
+      "title_en": "Username sign-in and 'My account' for staff",
+      "description_ar": "يدخل الموظف باسم مستخدم أو بريد، ويغيّر اسمه وكلمة المرور من صفحة حسابي.",
+      "evidence": "src/app/[lang]/admin/(panel)/account/page.tsx; src/components/admin/AccountForms.tsx; supabase/migrations/0007_kids_accounts.sql"
+    },
+    {
+      "title_ar": "صفحات هبوط للإعلانات وتصميم الصفحة الرئيسية",
+      "title_en": "Ad landing pages and homepage builder",
+      "description_ar": "صفحات طلب مخصصة لكل منتج معلَن عنه، وأقسام الصفحة الرئيسية قابلة للتعديل مع معاينة قبل النشر.",
+      "evidence": "src/app/[lang]/lp/[slug]/page.tsx; src/components/admin/LandingEditor.tsx; src/components/admin/HomeBuilder.tsx"
+    },
+    {
+      "title_ar": "تتبّع إعلانات فيسبوك وتيك توك",
+      "title_en": "Meta Pixel + Conversions API, TikTok Pixel, GA4",
+      "description_ar": "قياس نتائج الحملات الإعلانية من الزيارة حتى الطلب.",
+      "evidence": "src/components/marketing/MetaPixel.tsx; src/lib/meta-capi.ts; src/components/marketing/TikTokPixel.tsx"
+    }
+  ],
+  "client_name": null,
+  "strongest_design_elements": [
+    "Playful kids identity built around the gold Younes Kids crown logo: sunshine gold, navy ink, sky/candy/mint accents on warm cream (src/app/globals.css)",
+    "Hero with a tilted gold frame around the featured product, the logo as a badge, and soft decorative circles, stars and clouds",
+    "Colourful pastel category tiles with emoji icons (babies, girls, boys, pyjamas, shoes, accessories)",
+    "Rounded friendly typography: Baloo Bhaijaan 2 for Arabic/headings and Nunito for Latin (src/lib/fonts.ts)",
+    "Age-group filter pills with age ranges (e.g. 0-2, 2-4, 5-8, 9-14 years) on the shop page",
+    "App-style bottom navigation on mobile"
+  ],
+  "screenshots": [
+    { "file": "screenshots/desktop-home.png", "device": "desktop", "page": "/ar", "caption_ar": "الصفحة الرئيسية لمتجر يونس كيدز", "is_cover": true },
+    { "file": "screenshots/desktop-home-full.png", "device": "desktop", "page": "/ar", "caption_ar": "الصفحة الرئيسية كاملة بالفئات الملونة", "is_cover": false },
+    { "file": "screenshots/desktop-shop.png", "device": "desktop", "page": "/ar/shop", "caption_ar": "المتجر مع التصفية حسب الفئة والجنس والعمر والسعر", "is_cover": false },
+    { "file": "screenshots/desktop-product.png", "device": "desktop", "page": "/ar/product/tannoura", "caption_ar": "صفحة المنتج", "is_cover": false },
+    { "file": "screenshots/desktop-product-size-guide.png", "device": "desktop", "page": "/ar/product/tannoura", "caption_ar": "دليل المقاسات حسب العمر والطول", "is_cover": false },
+    { "file": "screenshots/desktop-admin-login.png", "device": "desktop", "page": "/ar/admin/login", "caption_ar": "تسجيل دخول الإدارة باسم المستخدم", "is_cover": false },
+    { "file": "screenshots/mobile-home.png", "device": "mobile", "page": "/ar", "caption_ar": "الصفحة الرئيسية على الهاتف", "is_cover": false },
+    { "file": "screenshots/mobile-home-scroll-1.png", "device": "mobile", "page": "/ar", "caption_ar": "الفئات الملونة على الهاتف", "is_cover": false },
+    { "file": "screenshots/mobile-shop.png", "device": "mobile", "page": "/ar/shop", "caption_ar": "المتجر والتصفية على الهاتف", "is_cover": false },
+    { "file": "screenshots/mobile-product.png", "device": "mobile", "page": "/ar/product/tannoura", "caption_ar": "صفحة المنتج على الهاتف", "is_cover": false },
+    { "file": "screenshots/mobile-product-scroll-1.png", "device": "mobile", "page": "/ar/product/tannoura", "caption_ar": "تفاصيل المنتج على الهاتف", "is_cover": false }
+  ],
+  "ran_locally": true,
+  "notes": "Claude transcripts say it was deployed on 2026-11-15 at https://younes-kids.vercel.app, but on 2026-11-26 that URL returns Vercel 404 DEPLOYMENT_NOT_FOUND, so live_url is null. Screenshots were taken from a local dev server (npx next dev -p 3101, existing node_modules, the project's own .env.local, so it read the real Supabase database; nothing submitted, tracking blocked; server stopped afterwards, git status still clean). Data caveat: the connected database currently holds ONE product, 'tannoura' (2 000 DA), which is SOLD OUT, has a placeholder-style description ('tananir'), a size labelled 'ستتان' and no reviews. The home page therefore repeats the same product and shows 'نفدت الكمية' badges; cart/checkout could not be shown with an item (empty-state shots were discarded). The catalogue screenshots are real but look like a store before launch; the design, filters and size guide are the showable parts. All three git commits are dated 2026-11-15; the codebase is a fork of NONA ('Start Younes Kids from the Nona commerce platform'), so most admin/commerce features are shared with NONA. The Younes Kids logo was supplied by the owner (docs/MASTER_PROMPT.md: 'use the supplied Younes Kids logo'); nothing states it is a client, so client_name is null. Admin panel not opened (no sign-in); admin features verified from source only."
+}
