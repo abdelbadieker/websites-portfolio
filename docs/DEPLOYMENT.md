@@ -2,6 +2,21 @@
 
 The platform needs two things: **Supabase** (already set up: schema, RLS, buckets, seed data) and a **Next.js host** (Vercel recommended). Nothing in this guide is purchased automatically — every paid option below needs your approval.
 
+## Current live deployment (2026-11-27)
+
+| Item | Value |
+| --- | --- |
+| Live URL | https://websites-portfolio-bice.vercel.app |
+| Admin | https://websites-portfolio-bice.vercel.app/admin |
+| Vercel project | `websites-portfolio` (Hobby plan, free) |
+| Function region | `dub1` (Dublin — next to Supabase `eu-west-1`) |
+| Auto-deploy | Connected to GitHub `abdelbadieker/websites-portfolio`; every push to `main` deploys to production |
+| Env vars set | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (sensitive), `INTEGRATION_API_TOKEN` (sensitive), `NEXT_PUBLIC_SITE_URL`, `VIDEO_MAX_MB`, `NEXT_PUBLIC_VIDEO_MAX_MB`, `STORAGE_PROVIDER` |
+
+Vercel's Hobby plan is limited to non-commercial use — treat this as temporary until the site moves to a free host that allows commercial use (see §4).
+
+Local note: on the development PC, Node 26 rejects Vercel's new Let's Encrypt chain (`UNABLE_TO_GET_ISSUER_CERT`), so the Vercel CLI cannot run there; the deployment was made through the Vercel REST API with `curl`. Pushing to GitHub is the simplest way to redeploy.
+
 ## 1. Supabase (done — for reference / a new project)
 
 ```bash

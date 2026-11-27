@@ -1,0 +1,11 @@
+# Never upload local secrets or tooling with a deployment
+.env
+.env.*
+!.env.example
+.qa
+.tools
+.next
+node_modules
+data/projects/INVENTORY.md
+docs/outreach/compliance.md
+*.local.md

@@ -1,5 +1,7 @@
 # Arabic Digital Agency Portfolio & Admin Platform
 
+**Live:** https://websites-portfolio-bice.vercel.app
+
 Arabic-first (RTL) portfolio and client-acquisition website for an Algerian digital agency, with a private admin dashboard to manage everything without touching code.
 
 - **Public site**: hero, real previous projects with galleries, services, interactive capabilities explorer, visual identity + domain service, live colour/category customizer, process, promotional video (placeholder until uploaded), why us, FAQ, final CTA and inquiry form. WhatsApp is the main conversion channel.
