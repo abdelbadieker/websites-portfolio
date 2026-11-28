@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { SiteData } from "@/lib/types";
-import { whatsappLink } from "@/lib/whatsapp";
+import { whatsappOptions } from "@/lib/whatsapp";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { FloatingWhatsApp } from "./FloatingWhatsApp";
@@ -43,12 +43,12 @@ export function SiteShell({ data, preview = false, children }: { data: SiteData;
       <Header
         brandName={settings.brandName}
         logoUrl={settings.logoUrl}
-        whatsappHref={whatsappLink(settings, "hero")}
+        whatsappOptions={whatsappOptions(settings, "hero")}
         ctaLabel="ابدأ مشروعك"
       />
       {children}
       <Footer data={data} />
-      <FloatingWhatsApp href={whatsappLink(settings, "floating")} label={data.content.hero.whatsappCta} />
+      <FloatingWhatsApp options={whatsappOptions(settings, "floating")} label={data.content.hero.whatsappCta} />
     </div>
   );
 }

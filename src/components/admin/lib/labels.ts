@@ -33,7 +33,7 @@ export const CONTENT_SECTIONS: { key: keyof SiteContent; label: string; descript
   { key: "domain", label: "اسم النطاق", description: "أمثلة النطاقات وخطوات التسجيل والملكية." },
   { key: "customizer", label: "أداة التخصيص", description: "نماذج المواقع لكل نوع نشاط." },
   { key: "process", label: "مراحل العمل", description: "خطوات العمل وما يتم تسليمه في كل مرحلة." },
-  { key: "video", label: "قسم الفيديو", description: "عناوين قسم الفيديو والنص البديل عند عدم وجوده." },
+  { key: "video", label: "الفيديو التعريفي", description: "العنوان الاحتياطي والوسم الظاهر فوق الفيديو في الواجهة الرئيسية." },
   { key: "why", label: "لماذا نحن", description: "أسباب اختيارك." },
   { key: "about", label: "من نحن", description: "نبذة عن الفريق." },
   { key: "faq", label: "الأسئلة الشائعة", description: "الأسئلة والأجوبة." },

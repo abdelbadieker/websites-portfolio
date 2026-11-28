@@ -1,12 +1,12 @@
 import type { SiteData } from "@/lib/types";
-import { whatsappLink } from "@/lib/whatsapp";
+import { whatsappOptions } from "@/lib/whatsapp";
 import { SectionHeading, WhatsAppButton } from "../primitives";
 import { Reveal } from "../Reveal";
 import { ProjectsShowcase } from "./ProjectsShowcase";
 
 export function Projects({ data }: { data: SiteData }) {
   const { projects: copy } = data.content;
-  const wa = whatsappLink(data.settings, "projects");
+  const wa = whatsappOptions(data.settings, "projects");
 
   return (
     <section id="work" className="relative bg-ink py-24 text-paper sm:py-32" aria-labelledby="work-title">
@@ -30,7 +30,7 @@ export function Projects({ data }: { data: SiteData }) {
               <h3 className="font-display text-2xl sm:text-3xl">{copy.afterCtaTitle}</h3>
               <p className="mt-3 max-w-2xl text-muted-on-ink">{copy.afterCtaText}</p>
             </div>
-            <WhatsAppButton href={wa} label={copy.afterCtaButton} placement="projects" size="lg" className="max-sm:w-full" />
+            <WhatsAppButton options={wa} label={copy.afterCtaButton} placement="projects" size="lg" className="max-sm:w-full" />
           </div>
         </Reveal>
       </div>

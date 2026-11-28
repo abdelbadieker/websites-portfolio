@@ -1,8 +1,9 @@
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, Check, Play } from "lucide-react";
 import type { SiteData } from "@/lib/types";
-import { whatsappLink } from "@/lib/whatsapp";
-import { hostOf } from "@/lib/utils";
+import { whatsappOptions } from "@/lib/whatsapp";
+import { cn, hostOf } from "@/lib/utils";
 import { BrowserFrame, ButtonLink, PhoneFrame, WhatsAppButton } from "../primitives";
+import { VideoPlayer } from "./VideoPlayer";
 
 /** Highlights the phrase «حضور رقمي» (or the given phrase) inside the headline. */
 function Headline({ text, phrase = "حضور رقمي" }: { text: string; phrase?: string }) {
@@ -32,7 +33,8 @@ export function Hero({ data }: { data: SiteData }) {
   const lead = data.projects[0];
   const desktop = lead?.cover ?? null;
   const mobile = lead?.images.find((im) => im.device === "mobile") ?? null;
-  const wa = whatsappLink(data.settings, "hero");
+  const wa = whatsappOptions(data.settings, "hero");
+  const video = data.video;
 
   return (
     <section className="relative overflow-hidden pb-16 pt-8 sm:pb-24 lg:pb-28 lg:pt-12" aria-labelledby="hero-title">
@@ -42,8 +44,9 @@ export function Hero({ data }: { data: SiteData }) {
         <div className="grain absolute inset-0 opacity-[0.25] mix-blend-multiply" />
       </div>
 
-      <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
-        <div>
+      {/* On phones with a video: headline → video → buttons, so the video is on the first screen. */}
+      <div className={cn("container-x relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10", video && "max-lg:gap-0")}>
+        <div className={cn(video && "max-lg:contents")}>
           <div className="rise" style={{ animationDelay: "0ms" }}>
             <p className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-line bg-white/60 px-4 py-1.5 text-sm text-muted backdrop-blur">
               <span className="size-1.5 rounded-full bg-accent" />
@@ -61,7 +64,7 @@ export function Hero({ data }: { data: SiteData }) {
           <div className="rise" style={{ animationDelay: "120ms" }}>
             <p className="mt-7 max-w-xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">{hero.subtitle}</p>
           </div>
-          <div className="rise" style={{ animationDelay: "180ms" }}>
+          <div className={cn("rise", video && "max-lg:order-2")} style={{ animationDelay: "180ms" }}>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <ButtonLink href="#services" variant="ink" size="lg">
                 {hero.primaryCta}
@@ -72,10 +75,10 @@ export function Hero({ data }: { data: SiteData }) {
               </ButtonLink>
             </div>
             <div className="mt-4">
-              <WhatsAppButton href={wa} label={hero.whatsappCta} variant="accent" placement="hero" className="max-sm:w-full" size="lg" />
+              <WhatsAppButton options={wa} label={hero.whatsappCta} variant="accent" placement="hero" className="max-sm:w-full" size="lg" />
             </div>
           </div>
-          <div className="rise" style={{ animationDelay: "240ms" }}>
+          <div className={cn("rise", video && "max-lg:order-2")} style={{ animationDelay: "240ms" }}>
             <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-[0.95rem] text-ink/80">
               {hero.highlights.map((h) => (
                 <li key={h} className="flex items-center gap-2">
@@ -89,7 +92,29 @@ export function Hero({ data }: { data: SiteData }) {
           </div>
         </div>
 
-        <div className="rise relative" style={{ animationDelay: "150ms" }}>
+        <div className={cn("rise relative", video && "max-lg:order-1 max-lg:mt-10")} style={{ animationDelay: "150ms" }}>
+          {video ? (
+            /* Promotional video (published in «إدارة الفيديو التعريفي») takes the hero spot. */
+            <div id="video" className="relative mx-auto max-w-[46rem] scroll-mt-24 lg:me-[-3rem] xl:me-[-5rem]">
+              <div className="rounded-[2.4rem] bg-ink p-2 shadow-[0_50px_100px_-45px_rgba(0,0,0,0.55)] ring-1 ring-black/5">
+                <VideoPlayer
+                  src={video.url}
+                  type={video.mimeType}
+                  poster={video.posterUrl}
+                  title={video.title || data.content.video.title}
+                />
+              </div>
+              <div className="absolute -top-5 left-3 flex max-w-[75%] items-center gap-2.5 rounded-2xl border border-line bg-white/90 px-4 py-2.5 text-sm shadow-xl backdrop-blur sm:left-8">
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-accent-ink">
+                  <Play className="size-3.5 translate-x-[-1px] fill-current" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs text-muted">{data.content.video.eyebrow}</span>
+                  <span className="block truncate font-display font-medium">{video.title || data.content.video.title}</span>
+                </span>
+              </div>
+            </div>
+          ) : (
           <div className="relative mx-auto max-w-[44rem] lg:me-[-4rem] xl:me-[-6rem]">
             <BrowserFrame
               image={desktop}
@@ -110,6 +135,7 @@ export function Hero({ data }: { data: SiteData }) {
               </div>
             )}
           </div>
+          )}
         </div>
       </div>
     </section>

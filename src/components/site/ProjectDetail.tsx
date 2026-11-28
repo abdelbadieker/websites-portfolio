@@ -2,14 +2,14 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import type { SiteSettings } from "@/lib/content/types";
 import type { PublicProject } from "@/lib/types";
-import { whatsappLink } from "@/lib/whatsapp";
+import { whatsappOptions } from "@/lib/whatsapp";
 import { hostOf, pad2 } from "@/lib/utils";
 import { BrowserFrame, Pill, PhoneFrame, WhatsAppButton } from "./primitives";
 import { Reveal } from "./Reveal";
 
 /** Full project case page. Also used by the admin project preview. */
 export function ProjectDetail({ project, settings }: { project: PublicProject; settings: SiteSettings }) {
-  const wa = whatsappLink(settings, "projects");
+  const wa = whatsappOptions(settings, "projects");
   const desktop = project.images.filter((i) => i.device !== "mobile");
   const mobile = project.images.filter((i) => i.device === "mobile");
   const host = hostOf(project.liveUrl);
@@ -38,7 +38,7 @@ export function ProjectDetail({ project, settings }: { project: PublicProject; s
                   زيارة الموقع <ExternalLink className="size-4" />
                 </a>
               )}
-              <WhatsAppButton href={wa} label="أريد موقعاً مشابهاً" placement="project-detail" />
+              <WhatsAppButton options={wa} label="أريد موقعاً مشابهاً" placement="project-detail" />
             </div>
           </div>
           <Reveal className="mt-14" y={30}>
@@ -121,7 +121,7 @@ export function ProjectDetail({ project, settings }: { project: PublicProject; s
               <h2 className="font-display text-2xl sm:text-3xl">هل تريد موقعاً مصمماً لنشاطك؟</h2>
               <p className="mt-2 text-muted-on-ink">كل مشروع نصممه حسب احتياجات صاحبه — أخبرنا عن نشاطك.</p>
             </div>
-            <WhatsAppButton href={wa} label="ناقش مشروعك على واتساب" placement="project-detail-bottom" size="lg" />
+            <WhatsAppButton options={wa} label="ناقش مشروعك على واتساب" placement="project-detail-bottom" size="lg" />
           </div>
         </div>
       </section>

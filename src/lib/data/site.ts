@@ -6,6 +6,7 @@ import { createSessionClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { defaultContent, defaultSettings } from "@/lib/content/defaults";
 import { conform } from "@/lib/content/merge";
+import { conformSettings } from "@/lib/content/settings";
 import type { SiteContent, SiteSettings } from "@/lib/content/types";
 import { toPublicImage, publicMediaUrl } from "@/lib/media";
 import {
@@ -57,7 +58,7 @@ async function loadConfig(client: SupabaseClient, column: "published" | "draft")
   if (error) throw error;
   const byKey = new Map((data ?? []).map((r: Record<string, unknown>) => [r.key as string, r[column]]));
   const content = conform<SiteContent>(defaultContent, byKey.get("content") ?? {});
-  const settings = conform<SiteSettings>(defaultSettings, byKey.get("settings") ?? {});
+  const settings: SiteSettings = conformSettings(byKey.get("settings") ?? {});
   return { content, settings };
 }
 

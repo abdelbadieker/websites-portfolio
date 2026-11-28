@@ -1,12 +1,12 @@
 import { ArrowLeft } from "lucide-react";
 import type { SiteData } from "@/lib/types";
-import { whatsappLink } from "@/lib/whatsapp";
+import { whatsappOptions } from "@/lib/whatsapp";
 import { ButtonLink, WhatsAppButton } from "../primitives";
 import { Reveal } from "../Reveal";
 
 export function FinalCta({ data }: { data: SiteData }) {
   const { finalCta } = data.content;
-  const wa = whatsappLink(data.settings, "final");
+  const wa = whatsappOptions(data.settings, "final");
   return (
     <section className="px-3 sm:px-5" aria-labelledby="final-cta-title">
       <div className="relative overflow-hidden rounded-[2.5rem] bg-accent px-6 py-20 text-accent-ink sm:px-12 sm:py-28">
@@ -25,7 +25,7 @@ export function FinalCta({ data }: { data: SiteData }) {
               {finalCta.button}
               <ArrowLeft className="size-4" />
             </ButtonLink>
-            <WhatsAppButton href={wa} label={finalCta.whatsappButton} variant="paper" size="lg" placement="final" className="max-sm:w-full" />
+            <WhatsAppButton options={wa} label={finalCta.whatsappButton} variant="paper" size="lg" placement="final" className="max-sm:w-full" />
           </div>
         </Reveal>
       </div>

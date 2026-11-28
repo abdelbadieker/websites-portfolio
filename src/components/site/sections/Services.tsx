@@ -1,7 +1,8 @@
 import { ArrowUpLeft, Fingerprint, Globe2, LayoutTemplate, Palette, Puzzle } from "lucide-react";
 import type { SiteData } from "@/lib/types";
 import type { ServiceId } from "@/lib/content/types";
-import { whatsappLink } from "@/lib/whatsapp";
+import { whatsappOptions } from "@/lib/whatsapp";
+import { WhatsAppCta } from "../WhatsAppCta";
 import { pad2 } from "@/lib/utils";
 import { SectionHeading } from "../primitives";
 import { Reveal } from "../Reveal";
@@ -26,7 +27,7 @@ export function Services({ data }: { data: SiteData }) {
         <ol className="border-t border-line">
           {services.items.map((s, i) => {
             const Icon = ICONS[s.id] ?? Puzzle;
-            const href = whatsappLink(data.settings, "services", `${s.title}.`);
+            const options = whatsappOptions(data.settings, "services", `${s.title}.`);
             return (
               <Reveal as="li" key={s.id} delay={i * 0.04} className="group border-b border-line">
                 <div className="grid gap-5 py-9 sm:grid-cols-[4.5rem_1fr] sm:gap-8 sm:py-11">
@@ -39,16 +40,15 @@ export function Services({ data }: { data: SiteData }) {
                   <div>
                     <div className="flex items-start justify-between gap-6">
                       <h3 className="font-display text-2xl sm:text-[1.9rem]">{s.title}</h3>
-                      <a
-                        href={href ?? "#contact"}
-                        {...(href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        data-cta={`whatsapp-service-${s.id}`}
+                      <WhatsAppCta
+                        options={options}
+                        placement={`service-${s.id}`}
                         className="mt-1 hidden shrink-0 items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 text-sm text-muted transition hover:border-ink hover:text-ink sm:inline-flex"
-                        aria-label={`استفسر عن ${s.title}`}
+                        ariaLabel={`استفسر عن ${s.title}`}
                       >
                         استفسر
                         <ArrowUpLeft className="size-3.5" />
-                      </a>
+                      </WhatsAppCta>
                     </div>
                     <p className="mt-3 max-w-2xl text-[1.05rem] leading-8 text-muted">{s.description}</p>
                     <ul className="mt-6 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">

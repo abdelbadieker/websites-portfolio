@@ -63,7 +63,7 @@ export function VideoManager({ initial }: { initial: VideoManagerInitial }) {
 
   const status: "none" | "unpublished" | "published" = !saved.video ? "none" : saved.isPublished ? "published" : "unpublished";
   const statusUi = {
-    none: { label: "لا يوجد فيديو", tone: "neutral" as const, text: "لم يُرفع فيديو تعريفي بعد. يعرض الموقع نصاً بديلاً في قسم الفيديو." },
+    none: { label: "لا يوجد فيديو", tone: "neutral" as const, text: "لم يُرفع فيديو تعريفي بعد. تعرض الواجهة الرئيسية صور أحد أعمالكم إلى أن يُنشر الفيديو." },
     unpublished: { label: "مرفوع وغير منشور", tone: "warning" as const, text: "الفيديو محفوظ لكنه مخفي عن الزوار. فعّل النشر ثم احفظ لإظهاره." },
     published: { label: "منشور", tone: "success" as const, text: "الفيديو ظاهر للزوار في الصفحة الرئيسية." },
   }[status];
@@ -214,7 +214,7 @@ export function VideoManager({ initial }: { initial: VideoManagerInitial }) {
         <Card>
           <CardHeader
             title="الفيديو"
-            description={video ? `${formatBytes(video.size_bytes)} · ${video.mime_type}` : "ارفع ملف MP4 ليظهر في قسم الفيديو بالصفحة الرئيسية."}
+            description={video ? `${formatBytes(video.size_bytes)} · ${video.mime_type}` : "ارفع ملف MP4 ليظهر في الواجهة الرئيسية للموقع."}
           />
           <div className="space-y-4 p-4 sm:p-5">
             {videoUrl ? (

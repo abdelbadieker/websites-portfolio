@@ -2,6 +2,8 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import type { PublicImage } from "@/lib/types";
 import { WhatsAppIcon } from "./icons";
+import { WhatsAppCta } from "./WhatsAppCta";
+import type { WhatsAppOption } from "@/lib/whatsapp";
 
 /* ------------------------------------------------------------------ */
 /* Section heading: numbered eyebrow, display title, muted subtitle    */
@@ -93,16 +95,27 @@ export function ButtonLink({
   );
 }
 
-/** WhatsApp CTA. When no number is configured yet it falls back to the contact form. */
+export const buttonClass = (variant: BtnVariant = "ink", size: "md" | "lg" = "md", className?: string) =>
+  cn(
+    "inline-flex items-center justify-center gap-2.5 rounded-full font-medium transition duration-300 ease-out-expo active:scale-[0.98]",
+    size === "lg" ? "h-14 px-7 text-base" : "h-12 px-6 text-[0.95rem]",
+    variants[variant],
+    className,
+  );
+
+/**
+ * WhatsApp CTA. One number → direct link; several → chooser; none yet →
+ * scrolls to the inquiry form.
+ */
 export function WhatsAppButton({
-  href,
+  options,
   label,
   variant = "accent",
   size = "md",
   className,
   placement,
 }: {
-  href: string | null;
+  options: WhatsAppOption[];
   label: string;
   variant?: BtnVariant;
   size?: "md" | "lg";
@@ -110,17 +123,10 @@ export function WhatsAppButton({
   placement: string;
 }) {
   return (
-    <ButtonLink
-      href={href ?? "#contact"}
-      external={Boolean(href)}
-      variant={variant}
-      size={size}
-      className={className}
-      data-cta={`whatsapp-${placement}`}
-    >
+    <WhatsAppCta options={options} placement={placement} className={buttonClass(variant, size, className)}>
       <WhatsAppIcon className="size-5" />
       <span>{label}</span>
-    </ButtonLink>
+    </WhatsAppCta>
   );
 }
 

@@ -119,12 +119,18 @@ export interface WhatsAppMessages {
   services: string;
 }
 
+/** One WhatsApp line. The first valid contact is the primary one. */
+export interface WhatsAppContact {
+  label: string; // e.g. «المبيعات» or a person's name (optional)
+  number: string; // international format, digits only, e.g. 2135XXXXXXXX
+}
+
 export interface SiteSettings {
   brandName: string;
   brandTagline: string;
   logoUrl: string | null;
   faviconUrl: string | null;
-  whatsappNumber: string; // international format, digits only, e.g. 2135XXXXXXXX
+  whatsappContacts: WhatsAppContact[]; // first = primary
   whatsappMessages: WhatsAppMessages;
   email: string;
   phone: string;

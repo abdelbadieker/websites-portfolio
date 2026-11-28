@@ -1,13 +1,13 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import type { SiteData } from "@/lib/types";
-import { whatsappLink } from "@/lib/whatsapp";
+import { whatsappOptions } from "@/lib/whatsapp";
 import { NAV } from "./nav";
 import { SocialLinks } from "./SocialLinks";
 import { WhatsAppIcon } from "./icons";
 
 export function Footer({ data }: { data: SiteData }) {
   const { settings, content } = data;
-  const wa = whatsappLink(settings, "floating");
+  const wa = whatsappOptions(settings, "floating");
   const year = new Date().getFullYear();
 
   return (
@@ -36,13 +36,15 @@ export function Footer({ data }: { data: SiteData }) {
         <div>
           <p className="mb-4 text-sm text-muted-on-ink">تواصل</p>
           <ul className="grid gap-3 text-paper/85">
-            {wa && (
-              <li>
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-paper">
-                  <WhatsAppIcon className="size-4" /> واتساب
+            {wa.map((o) => (
+              <li key={o.number}>
+                <a href={o.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-paper">
+                  <WhatsAppIcon className="size-4" />
+                  <span>{wa.length > 1 ? o.label : "واتساب"}</span>
+                  <span className="ltr text-paper/60">{o.display}</span>
                 </a>
               </li>
-            )}
+            ))}
             {settings.email && (
               <li>
                 <a href={`mailto:${settings.email}`} className="inline-flex items-center gap-2.5 hover:text-paper">

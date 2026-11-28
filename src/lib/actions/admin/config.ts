@@ -3,8 +3,9 @@
 import { z } from "zod";
 import { requireAdmin, actionError, type ActionResult, type AdminRole } from "@/lib/auth";
 import { createSessionClient } from "@/lib/supabase/server";
-import { defaultContent, defaultSettings } from "@/lib/content/defaults";
+import { defaultContent } from "@/lib/content/defaults";
 import { conform } from "@/lib/content/merge";
+import { conformSettings } from "@/lib/content/settings";
 import type { SiteContent, SiteSettings } from "@/lib/content/types";
 import { normalizeWhatsAppNumber } from "@/lib/whatsapp";
 import { revalidateSite } from "@/lib/revalidate";
@@ -46,17 +47,29 @@ export async function saveContentDraft(input: unknown): Promise<ActionResult<{ c
 }
 
 function validateSettings(raw: unknown): { settings: SiteSettings; fieldErrors: Record<string, string> } {
-  const s = conform<SiteSettings>(defaultSettings, raw);
+  const s = conformSettings(raw);
   const errors: Record<string, string> = {};
 
   if (!s.brandName) errors.brandName = "اسم العلامة مطلوب";
   if (s.brandName.length > 80) errors.brandName = "اسم العلامة طويل جداً";
 
-  if (s.whatsappNumber) {
-    const n = normalizeWhatsAppNumber(s.whatsappNumber);
-    if (!n) errors.whatsappNumber = "رقم واتساب غير صالح. اكتبه بالصيغة الدولية مثل 213555123456 أو 0555123456";
-    else s.whatsappNumber = n;
-  }
+  // WhatsApp lines: drop empty rows, normalise numbers, reject duplicates.
+  const contacts: SiteSettings["whatsappContacts"] = [];
+  const seenNumbers = new Set<string>();
+  s.whatsappContacts.forEach((c, i) => {
+    const label = c.label.trim();
+    const raw = c.number.trim();
+    if (!raw && !label) return;
+    // Error keys use the row index as shown in the admin form.
+    if (label.length > 40) errors[`whatsappContacts.${i}.label`] = "الاسم طويل جداً (40 حرفاً كحد أقصى)";
+    const n = normalizeWhatsAppNumber(raw);
+    if (!n) errors[`whatsappContacts.${i}.number`] = "رقم واتساب غير صالح. اكتبه بالصيغة الدولية مثل 213555123456 أو 0555123456";
+    else if (seenNumbers.has(n)) errors[`whatsappContacts.${i}.number`] = "هذا الرقم مكرر";
+    else seenNumbers.add(n);
+    contacts.push({ label, number: n || raw });
+  });
+  if (contacts.length > 10) errors.whatsappContacts = "الحد الأقصى 10 أرقام";
+  s.whatsappContacts = contacts;
 
   if (s.email && !z.email().safeParse(s.email).success) errors.email = "البريد الإلكتروني غير صحيح";
   if (s.phone.length > 30) errors.phone = "رقم الهاتف طويل جداً";
@@ -127,7 +140,7 @@ export async function discardConfigDraft(keyInput: Key): Promise<ActionResult<{ 
     const value =
       key === "content"
         ? conform<SiteContent>(defaultContent, data?.published ?? {})
-        : conform<SiteSettings>(defaultSettings, data?.published ?? {});
+        : conformSettings(data?.published ?? {});
     if (data) await writeDraft(key, data.published ?? {}, admin.userId);
     revalidateAdmin();
     return { ok: true, data: { value }, message: "تم تجاهل التغييرات والعودة إلى النسخة المنشورة" };

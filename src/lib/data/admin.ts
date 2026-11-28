@@ -6,6 +6,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSessionClient } from "@/lib/supabase/server";
 import { defaultContent, defaultSettings } from "@/lib/content/defaults";
 import { conform } from "@/lib/content/merge";
+import { conformSettings } from "@/lib/content/settings";
+import { whatsappContactsOf } from "@/lib/whatsapp";
 import type { SiteContent, SiteSettings } from "@/lib/content/types";
 import { PROJECT_SELECT, toPublicProject } from "@/lib/data/site";
 import { publicMediaUrl } from "@/lib/media";
@@ -52,9 +54,10 @@ export async function getConfigState(key: ConfigKey, client?: Client): Promise<C
     .eq("key", key)
     .maybeSingle();
   if (error) throw error;
-  const template = templates[key] as SiteContent | SiteSettings;
-  const draft = conform(template, data?.draft ?? {});
-  const published = conform(template, data?.published ?? {});
+  const load = (raw: unknown): SiteContent | SiteSettings =>
+    key === "settings" ? conformSettings(raw) : conform<SiteContent>(templates.content, raw);
+  const draft = load(data?.draft ?? {});
+  const published = load(data?.published ?? {});
   return {
     draft,
     published,
@@ -130,7 +133,7 @@ export async function getOverview(): Promise<OverviewData> {
     video: !v?.video_media_id ? "none" : v.is_published ? "published" : "unpublished",
     leads: { total: lAll.count ?? 0, new: lNew.count ?? 0 },
     recentLeads: (recent.data ?? []) as OverviewData["recentLeads"],
-    whatsappMissing: !settings.published.whatsappNumber,
+    whatsappMissing: whatsappContactsOf(settings.published).length === 0,
     contentDirty: content.dirty,
     settingsDirty: settings.dirty,
   };

@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ExternalLink, ImagePlus, Library, Palette } from "lucide-react";
+import { ArrowDown, ArrowUp, ExternalLink, ImagePlus, Library, Palette, Plus, Star, Trash2 } from "lucide-react";
 import { discardConfigDraft, publishConfig, saveSettingsDraft } from "@/lib/actions/admin/config";
 import { uploadFile, CLIENT_LIMITS } from "@/lib/upload-client";
 import { publicMediaUrl } from "@/lib/media";
 import { normalizeWhatsAppNumber, whatsappUrl } from "@/lib/whatsapp";
-import type { SiteSettings, WhatsAppMessages } from "@/lib/content/types";
+import type { SiteSettings, WhatsAppContact, WhatsAppMessages } from "@/lib/content/types";
 import { ConfigToolbar } from "./ConfigToolbar";
 import { MediaPicker } from "./MediaPicker";
 import { useAdminUi } from "./Providers";
@@ -219,8 +219,20 @@ export function SettingsForm({
   }, []);
 
   const set = <K extends keyof SiteSettings>(k: K, v: SiteSettings[K]) => setS((cur) => ({ ...cur, [k]: v }));
-  const normalized = normalizeWhatsAppNumber(s.whatsappNumber);
-  const waTest = whatsappUrl(s.whatsappNumber, s.whatsappMessages.floating);
+  // WhatsApp lines (first row = primary number)
+  const contacts = s.whatsappContacts;
+  const setContact = (i: number, patch: Partial<WhatsAppContact>) =>
+    set("whatsappContacts", contacts.map((c, j) => (j === i ? { ...c, ...patch } : c)));
+  const addContact = () => set("whatsappContacts", [...contacts, { label: "", number: "" }]);
+  const removeContact = (i: number) => set("whatsappContacts", contacts.filter((_, j) => j !== i));
+  const moveContact = (i: number, to: number) => {
+    if (to < 0 || to >= contacts.length) return;
+    const next = [...contacts];
+    const [row] = next.splice(i, 1);
+    next.splice(to, 0, row);
+    set("whatsappContacts", next);
+  };
+  const validContacts = contacts.filter((c) => normalizeWhatsAppNumber(c.number)).length;
   const contrast = contrastRatio(s.colors.primary, "#FFFFFF");
   const inkOnPaper = contrastRatio(s.colors.ink, s.colors.paper);
 
@@ -358,43 +370,119 @@ export function SettingsForm({
 
         <Card>
           <div id="whatsapp" className="scroll-mt-24" />
-          <CardHeader title="واتساب" description="كل أزرار واتساب في الموقع تستخدم هذا الرقم والرسائل الجاهزة التالية." />
+          <CardHeader
+            title="واتساب"
+            description="أضف رقماً واحداً أو أكثر. الرقم الأول هو الرئيسي؛ وعند وجود أكثر من رقم يختار الزائر الرقم الذي يناسبه عند الضغط على أي زر واتساب."
+          />
           <div className="space-y-4 p-4 sm:p-5">
-            <Field
-              label="رقم واتساب"
-              htmlFor="whatsappNumber"
-              error={errors.whatsappNumber}
-              hint="بالصيغة الدولية أو المحلية، مثل 0555123456 أو ‎+213 555 12 34 56"
-            >
-              <input
-                id="whatsappNumber"
-                value={s.whatsappNumber}
-                onChange={(e) => set("whatsappNumber", e.target.value)}
-                inputMode="tel"
-                dir="ltr"
-                className={cn(inputClass, "text-left")}
-                placeholder="213555123456"
-              />
-            </Field>
-            <div className="flex flex-wrap items-center gap-3 rounded-xl bg-paper-2 px-3 py-2.5 text-[13px]">
-              {s.whatsappNumber ? (
-                normalized ? (
-                  <>
-                    <span className="text-muted">الرابط الناتج:</span>
-                    <span className="ltr font-medium">wa.me/{normalized}</span>
-                    {waTest ? (
-                      <a href={waTest} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "sm")}>
-                        <ExternalLink className="size-4" aria-hidden />
-                        اختبار الرابط
-                      </a>
-                    ) : null}
-                  </>
-                ) : (
-                  <span className="text-red-700">الرقم غير صالح بعد — تحقق من عدد الأرقام.</span>
-                )
+            <ol className="space-y-3">
+              {contacts.map((c, i) => {
+                const n = normalizeWhatsAppNumber(c.number);
+                const test = whatsappUrl(c.number, s.whatsappMessages.floating);
+                const numErr = errors[`whatsappContacts.${i}.number`];
+                const labelErr = errors[`whatsappContacts.${i}.label`];
+                return (
+                  <li key={i} className="rounded-xl border border-line bg-white p-3 sm:p-4">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                      <span className="flex items-center gap-2 text-[13px] font-medium">
+                        <span className="grid size-6 place-items-center rounded-full bg-paper-2 text-[12px] ltr">{i + 1}</span>
+                        {i === 0 ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-[12px] text-accent">
+                            <Star className="size-3" aria-hidden /> الرقم الرئيسي
+                          </span>
+                        ) : (
+                          <span className="text-muted">رقم إضافي</span>
+                        )}
+                      </span>
+                      {!readOnly ? (
+                        <span className="flex items-center gap-1">
+                          {i > 0 ? (
+                            <button type="button" className={buttonClass("ghost", "sm")} onClick={() => moveContact(i, 0)} title="اجعله الرقم الرئيسي">
+                              <Star className="size-4" aria-hidden />
+                              <span className="sr-only">اجعله الرقم الرئيسي</span>
+                            </button>
+                          ) : null}
+                          <button type="button" className={buttonClass("ghost", "sm")} onClick={() => moveContact(i, i - 1)} disabled={i === 0} aria-label="تحريك للأعلى">
+                            <ArrowUp className="size-4" aria-hidden />
+                          </button>
+                          <button
+                            type="button"
+                            className={buttonClass("ghost", "sm")}
+                            onClick={() => moveContact(i, i + 1)}
+                            disabled={i === contacts.length - 1}
+                            aria-label="تحريك للأسفل"
+                          >
+                            <ArrowDown className="size-4" aria-hidden />
+                          </button>
+                          <button type="button" className={buttonClass("ghost", "sm")} onClick={() => removeContact(i)} aria-label="حذف الرقم">
+                            <Trash2 className="size-4 text-red-700" aria-hidden />
+                          </button>
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-[1fr_1.2fr]">
+                      <Field label="الاسم الظاهر (اختياري)" htmlFor={`wa-label-${i}`} error={labelErr} hint="مثال: المبيعات، الدعم، أو اسم الشخص">
+                        <input
+                          id={`wa-label-${i}`}
+                          value={c.label}
+                          onChange={(e) => setContact(i, { label: e.target.value })}
+                          maxLength={40}
+                          disabled={readOnly}
+                          className={inputClass}
+                        />
+                      </Field>
+                      <Field label="رقم واتساب" htmlFor={`wa-number-${i}`} error={numErr} hint="مثل 0555123456 أو ‎+213 555 12 34 56">
+                        <input
+                          id={`wa-number-${i}`}
+                          value={c.number}
+                          onChange={(e) => setContact(i, { number: e.target.value })}
+                          inputMode="tel"
+                          dir="ltr"
+                          disabled={readOnly}
+                          className={cn(inputClass, "text-left")}
+                          placeholder="213555123456"
+                        />
+                      </Field>
+                    </div>
+                    <div className="mt-2 flex flex-wrap items-center gap-3 text-[13px]">
+                      {c.number.trim() ? (
+                        n ? (
+                          <>
+                            <span className="text-muted">الرابط:</span>
+                            <span className="ltr font-medium">wa.me/{n}</span>
+                            {test ? (
+                              <a href={test} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "sm")}>
+                                <ExternalLink className="size-4" aria-hidden />
+                                اختبار الرابط
+                              </a>
+                            ) : null}
+                          </>
+                        ) : (
+                          <span className="text-red-700">الرقم غير صالح بعد — تحقق من عدد الأرقام.</span>
+                        )
+                      ) : (
+                        <span className="text-muted">اكتب الرقم لتفعيل هذا الخط.</span>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+            {errors.whatsappContacts ? <p className="text-[13px] text-red-700">{errors.whatsappContacts}</p> : null}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-paper-2 px-3 py-2.5 text-[13px]">
+              {validContacts === 0 ? (
+                <span className="text-amber-800">لم يتم ضبط رقم واتساب بعد؛ أزرار واتساب في الموقع تنقل الزائر إلى نموذج التواصل.</span>
               ) : (
-                <span className="text-amber-800">لم يتم ضبط رقم واتساب بعد؛ أزرار واتساب في الموقع لن تعمل.</span>
+                <span className="text-muted">
+                  {validContacts === 1 ? "رقم واحد مفعّل — الأزرار تفتح المحادثة مباشرة." : `${validContacts} أرقام مفعّلة — يختار الزائر الرقم عند الضغط على زر واتساب.`}
+                </span>
               )}
+              {!readOnly && contacts.length < 10 ? (
+                <button type="button" className={buttonClass("secondary", "sm")} onClick={addContact}>
+                  <Plus className="size-4" aria-hidden />
+                  إضافة رقم
+                </button>
+              ) : null}
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               {(Object.keys(WA_LABELS) as (keyof WhatsAppMessages)[]).map((k) => (

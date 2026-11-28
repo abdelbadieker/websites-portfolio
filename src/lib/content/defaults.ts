@@ -696,7 +696,7 @@ export const defaultSettings: SiteSettings = {
   brandTagline: "هوية بصرية ومواقع إلكترونية",
   logoUrl: null,
   faviconUrl: null,
-  whatsappNumber: "",
+  whatsappContacts: [{ label: "", number: "" }],
   whatsappMessages: {
     floating: "السلام عليكم، أرغب في الاستفسار عن خدماتكم.",
     hero: "السلام عليكم، أرغب في بناء حضور رقمي لنشاطي التجاري وأود معرفة المزيد.",

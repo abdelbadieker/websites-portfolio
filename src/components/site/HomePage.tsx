@@ -6,7 +6,6 @@ import { Capabilities } from "./sections/Capabilities";
 import { Identity } from "./sections/Identity";
 import { Customizer } from "./sections/Customizer";
 import { Process } from "./sections/Process";
-import { VideoSection } from "./sections/VideoSection";
 import { Why } from "./sections/Why";
 import { Faq } from "./sections/Faq";
 import { FinalCta } from "./sections/FinalCta";
@@ -23,7 +22,6 @@ export function HomePage({ data }: { data: SiteData }) {
       <Identity data={data} />
       <Customizer copy={data.content.customizer} />
       <Process data={data} />
-      <VideoSection data={data} />
       <Why data={data} />
       <Faq data={data} />
       <div className="py-6 sm:py-10">

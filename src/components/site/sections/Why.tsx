@@ -11,7 +11,7 @@ export function Why({ data }: { data: SiteData }) {
     <section id="why" className="py-24 sm:py-32" aria-labelledby="why-title">
       <div className="container-x">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-end">
-          <SectionHeading index="08" eyebrow={why.eyebrow} title={why.title} subtitle={why.subtitle} />
+          <SectionHeading index="07" eyebrow={why.eyebrow} title={why.title} subtitle={why.subtitle} />
           <Reveal>
             <div className="rounded-[1.75rem] bg-paper-2 p-7 sm:p-8">
               <p className="text-sm text-muted">{about.eyebrow}</p>

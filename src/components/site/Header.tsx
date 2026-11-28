@@ -6,16 +6,18 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "./icons";
 import { NAV } from "./nav";
+import { WhatsAppCta } from "./WhatsAppCta";
+import type { WhatsAppOption } from "@/lib/whatsapp";
 
 export function Header({
   brandName,
   logoUrl,
-  whatsappHref,
+  whatsappOptions,
   ctaLabel,
 }: {
   brandName: string;
   logoUrl: string | null;
-  whatsappHref: string | null;
+  whatsappOptions: WhatsAppOption[];
   ctaLabel: string;
 }) {
   const [scrolled, setScrolled] = useState(false);
@@ -70,15 +72,14 @@ export function Header({
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={whatsappHref ?? "#contact"}
-            {...(whatsappHref ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            data-cta="whatsapp-header"
+          <WhatsAppCta
+            options={whatsappOptions}
+            placement="header"
             className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-full bg-ink px-5 text-sm font-medium text-paper transition hover:bg-ink-2 sm:inline-flex"
           >
             <WhatsAppIcon className="size-4" />
             {ctaLabel}
-          </a>
+          </WhatsAppCta>
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -130,15 +131,15 @@ export function Header({
               ))}
             </nav>
             <div className="container-x pb-8">
-              <a
-                href={whatsappHref ?? "#contact"}
-                onClick={() => setOpen(false)}
-                {...(whatsappHref ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="flex h-14 items-center justify-center gap-2 rounded-full bg-accent font-medium text-accent-ink"
+              <WhatsAppCta
+                options={whatsappOptions}
+                placement="menu"
+                onNavigate={() => setOpen(false)}
+                className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-accent font-medium text-accent-ink"
               >
                 <WhatsAppIcon className="size-5" />
                 {ctaLabel}
-              </a>
+              </WhatsAppCta>
             </div>
           </motion.div>
         )}
