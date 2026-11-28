@@ -33,7 +33,11 @@ Runtime settings: non-secret values are in `wrangler.jsonc` → `vars` (`STORAGE
 
 Limits to watch on the free Workers plan: 10 ms CPU per request (pages are cached in KV to stay under it) and 100,000 requests/day. If either is hit, Workers Paid is US$5/month. `r2.dev` URLs are rate-limited and meant for testing — connect a custom domain to the bucket once the agency domain is on Cloudflare, then update `NEXT_PUBLIC_MEDIA_BASE_URL`.
 
-## Current live deployment (2026-11-27)
+## Former Vercel deployment — paused 2026-11-28
+
+The site moved to Cloudflare (above). The Vercel project `websites-portfolio` is **paused** (its URL returns 503) and **disconnected from GitHub**, so pushes no longer build it. Nothing was deleted: it can be resumed from the Vercel dashboard (Project → Settings → resume) or deleted there permanently. Its environment variables, including the R2 keys, are still stored in that project; delete them or the project if it will not be used again.
+
+Historical details:
 
 | Item | Value |
 | --- | --- |

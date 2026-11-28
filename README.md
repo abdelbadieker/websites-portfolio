@@ -1,6 +1,6 @@
 # Arabic Digital Agency Portfolio & Admin Platform
 
-**Live (Cloudflare Workers):** https://websites-portfolio.abdelbadie-kertimi1212.workers.dev  ·  media on Cloudflare R2  ·  previous host: https://websites-portfolio-bice.vercel.app
+**Live (Cloudflare Workers):** https://websites-portfolio.abdelbadie-kertimi1212.workers.dev  ·  media on Cloudflare R2  ·  the former Vercel deployment is paused
 
 Arabic-first (RTL) portfolio and client-acquisition website for an Algerian digital agency, with a private admin dashboard to manage everything without touching code.
 
