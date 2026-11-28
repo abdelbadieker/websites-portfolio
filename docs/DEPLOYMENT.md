@@ -31,7 +31,7 @@ Runtime settings: non-secret values are in `wrangler.jsonc` → `vars` (`STORAGE
 - Automatic: `.github/workflows/deploy-cloudflare.yml` builds on GitHub's Linux runners on every push to `main`. It stays idle until you add the repository **secret** `CLOUDFLARE_API_TOKEN` (GitHub → Settings → Secrets and variables → Actions). The public values above are repository **variables** (`CF_SITE_URL` maps to `NEXT_PUBLIC_SITE_URL`).
 - Manual: `git worktree add ../cfbuild HEAD`, set the public values as environment variables, then `npx opennextjs-cloudflare build && npx opennextjs-cloudflare deploy` with `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` set.
 
-Limits to watch on the free Workers plan: 10 ms CPU per request (pages are cached in KV to stay under it) and 100,000 requests/day. If either is hit, Workers Paid is US$5/month. `r2.dev` URLs are rate-limited and meant for testing — connect a custom domain to the bucket once the agency domain is on Cloudflare, then update `NEXT_PUBLIC_MEDIA_BASE_URL`.
+Limits to watch on the free Workers plan: 10 ms CPU per request and 100,000 requests/day. Measured 2026-11-28 with cache interception on (cached pages served from KV without booting Next.js): median 8.8 ms, 90th percentile 18.9 ms, 0 errors in 51 requests (before: median 20.6 ms). First renders, admin pages and image optimisation can exceed 10 ms. If either is hit, Workers Paid is US$5/month. `r2.dev` URLs are rate-limited and meant for testing — connect a custom domain to the bucket once the agency domain is on Cloudflare, then update `NEXT_PUBLIC_MEDIA_BASE_URL`.
 
 ## Former Vercel deployment — paused 2026-11-28
 
