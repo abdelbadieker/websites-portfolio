@@ -11,4 +11,7 @@ export default defineCloudflareConfig({
   incrementalCache: kvIncrementalCache,
   tagCache: d1NextTagCache,
   queue: memoryQueue,
+  // Serve cached pages straight from KV without booting Next.js — keeps CPU per
+  // request low (Workers Free plan allows 10 ms). Safe because PPR is not used.
+  enableCacheInterception: true,
 });
