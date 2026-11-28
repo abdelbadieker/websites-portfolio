@@ -29,11 +29,11 @@
   // Non-secret runtime settings. Secrets (SUPABASE_SECRET_KEY, INTEGRATION_API_TOKEN,
   // R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY) are stored with `wrangler secret`.
   "vars": {
-    "STORAGE_PROVIDER": "supabase",
+    "STORAGE_PROVIDER": "r2",
     "R2_ACCOUNT_ID": "a2515b58a1cedfb2b0682551d63c3886",
     "R2_BUCKET": "portfolio-media",
-    "VIDEO_MAX_MB": "50",
-    "IMAGE_MAX_MB": "10"
+    "VIDEO_MAX_MB": "2048",
+    "IMAGE_MAX_MB": "20"
   },
   "observability": { "enabled": true }
 }
