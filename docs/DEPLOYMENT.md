@@ -11,7 +11,7 @@ Why: Supabase Free storage caps files at 50 MB, 1 GB total and ~5 GB of download
 | Site | Worker `websites-portfolio` (`wrangler.jsonc`, `open-next.config.ts`) |
 | Page cache (ISR) | Workers KV `websites-portfolio-next-cache` |
 | Publish → refresh tags | D1 `websites-portfolio-tags` (table created by `opennextjs-cloudflare deploy`) |
-| Media | R2 bucket `portfolio-media`, keys `images/…` and `videos/…` |
+| Media | R2 bucket `portfolio-media` (keys `images/…`, `videos/…`), served by `cloudflare/worker.ts` at `/media/*` with range/ETag/immutable caching |
 | Image optimisation | Cloudflare Images binding `IMAGES` (free tier: 5,000 unique transformations/month) |
 
 One-time setup (dashboard, account owner): enable **R2**, and open **Workers & Pages** once to create the `workers.dev` subdomain.

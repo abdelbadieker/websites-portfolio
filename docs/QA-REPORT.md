@@ -82,3 +82,28 @@ All test data (project, images, video, poster, leads, notes, content/settings ed
 - Supabase Free plan: 50 MB max upload (promo video must be compressed — see DEPLOYMENT.md §5) and projects pause after a week of inactivity.
 - Arabic UI only (no FR/EN version of the agency site yet).
 - The QA admin `qa-admin@portfolio.test` still exists (password in the git-ignored `.qa/admin-credentials.local.md`). Delete it or change its password before launch.
+
+## Introductory video — positioning & loading fix (2026-11-28)
+
+**Positioning root cause.** In `src/components/site/sections/Hero.tsx` the video wrapper reused the decorative mockup's negative inline-end margin (`lg:me-[-3rem] xl:me-[-5rem]`). In an RTL page "end" is the left side, so the video was pulled out of its grid column past the container padding and the hero's `overflow-hidden` clipped it at the screen edge. Fix: the video stays inside its (`min-w-0`) column, a fixed aspect-ratio box from the file's real dimensions, label chip kept inside the frame. Checked at 320 (computed), 375, 390, 430, 768, 1024, 1280, 1440, 1920 px: frame fully inside the viewport and the container at every width; the only page-width overflow found (contact form inputs at ~1024 px) was fixed with `min-w-0`.
+
+**Slow playback root cause.** The uploaded MP4 was 53.5 MB for 45 s — 1080p H.264 at ~10 Mbps plus 317 kbps audio (already fast-start). It was served from the public `r2.dev` URL, which Cloudflare rate-limits and does not cache, without `Cache-Control`, and with no poster, so the player had to fetch video data just to show a frame. Measured on the development PC: r2.dev delivered 0.1–1.0 Mbps for the first 4 MB.
+
+**Video optimisation.** Re-encoded with ffmpeg: H.264 High 1080p30, CRF 23 capped at 4.5 Mbps, 2-second keyframes (fast seeking), AAC 128 kbps, `+faststart`. Result 10.1 MB (1.88 Mbps) — 5.3× smaller, SSIM 0.991 vs the original (visually identical). Poster frame extracted as a 59 KB WebP. Original kept in R2 and in the media library (labelled backup).
+
+| Measurement (same PC/connection, cold cache) | Original 53.5 MB | Optimised 10.1 MB |
+| --- | --- | --- |
+| Time to have 8 s of video buffered | not reached in 90 s (6.3 s buffered) | 1.8 s |
+| Live site: click → playing (with sound) | — | 1.24 s |
+| Live site: seek to 30 s (unbuffered) → playing | — | 0.67 s |
+| Video bytes downloaded on page load | ~metadata, no poster | 0 (poster only) |
+
+Time-to-first-frame alone was dominated by connection noise on this PC (0.4–4.4 s for either file), so it is not used as evidence.
+
+**Delivery.** `cloudflare/worker.ts` serves `/media/*` from R2 through a binding: 206 byte ranges, ETag/304, `Cache-Control: public, max-age=31536000, immutable`, strict key validation (404 otherwise). Media now loads from the site's own origin instead of `r2.dev`. Raw throughput from this PC was too noisy to show a speed difference between `/media` and `r2.dev`; the gains are no rate limiting, correct caching and one origin. New uploads send the same `Cache-Control` and record video width/height.
+
+**Player.** `VideoPlayer.tsx`: optimised `<Image>` poster, `preload="none"` until hover/focus/touch on the play button, real buffering indicator (`waiting`/`playing` events), error state with retry (video `src` on the element so errors actually fire — the old `<source>` child swallowed them), focus moves to the player after play, native controls (seek, volume, fullscreen), `playsInline`, no autoplay, spinner respects reduced motion.
+
+**Regression checks (live).** CLS 0.0004; no console errors; all requests 200/206 (one cancelled range on seek is expected); `tsc`, ESLint and the production/Cloudflare builds pass. LCP could not be measured reliably in the hidden, throttled browser pane on this connection. The project has no automated test suite.
+
+**Limits.** The admin cannot re-encode uploads in the browser; for future videos export H.264 1080p at ~4–5 Mbps with fast start (see `docs/DEPLOYMENT.md` §5). Edge caching of `/media` needs a custom domain (Cache API is unavailable on `workers.dev`).
