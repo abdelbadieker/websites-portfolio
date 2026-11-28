@@ -2,6 +2,37 @@
 
 The platform needs two things: **Supabase** (already set up: schema, RLS, buckets, seed data) and a **Next.js host** (Vercel recommended). Nothing in this guide is purchased automatically — every paid option below needs your approval.
 
+## Cloudflare (Workers + R2) — free hosting for production
+
+Why: Supabase Free storage caps files at 50 MB, 1 GB total and ~5 GB of downloads a month — too small for a promo video watched by many visitors. Cloudflare R2 stores media with **no download (egress) fees**, 10 GB free and uploads up to ~5 GB per file; Cloudflare Workers hosts the site free (100,000 requests/day, commercial use allowed). Supabase stays for the database and admin logins.
+
+| Piece | Where |
+| --- | --- |
+| Site | Worker `websites-portfolio` (`wrangler.jsonc`, `open-next.config.ts`) |
+| Page cache (ISR) | Workers KV `websites-portfolio-next-cache` |
+| Publish → refresh tags | D1 `websites-portfolio-tags` (table created by `opennextjs-cloudflare deploy`) |
+| Media | R2 bucket `portfolio-media`, keys `images/…` and `videos/…` |
+| Image optimisation | Cloudflare Images binding `IMAGES` (free tier: 5,000 unique transformations/month) |
+
+One-time setup (dashboard, account owner): enable **R2**, and open **Workers & Pages** once to create the `workers.dev` subdomain.
+
+```bash
+# R2 bucket, public r2.dev URL and upload CORS
+R2_CORS_ORIGINS="https://<worker>.<subdomain>.workers.dev,http://localhost:3000" \
+  node --env-file=.env.local scripts/storage/setup-r2.mjs
+# copy existing media from Supabase to R2 (same keys)
+node --env-file=.env.local scripts/storage/migrate-to-r2.mjs
+```
+
+Runtime settings: non-secret values are in `wrangler.jsonc` → `vars` (`STORAGE_PROVIDER=r2`, `R2_ACCOUNT_ID`, `R2_BUCKET`, `VIDEO_MAX_MB`, `IMAGE_MAX_MB`). Secrets are stored with `wrangler secret put`: `SUPABASE_SECRET_KEY`, `INTEGRATION_API_TOKEN`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`. Build-time public values: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_MEDIA_BASE_URL`, `NEXT_PUBLIC_VIDEO_MAX_MB`, `NEXT_PUBLIC_IMAGE_MAX_MB`.
+
+**Never build for Cloudflare in a folder that has `.env.local`**: `@opennextjs/cloudflare` bundles every `.env*` file into the worker. Build from a clean checkout (or in CI):
+
+- Automatic: `.github/workflows/deploy-cloudflare.yml` builds on GitHub's Linux runners on every push to `main`. It stays idle until you add the repository **secret** `CLOUDFLARE_API_TOKEN` (GitHub → Settings → Secrets and variables → Actions). The public values above are repository **variables** (`CF_SITE_URL` maps to `NEXT_PUBLIC_SITE_URL`).
+- Manual: `git worktree add ../cfbuild HEAD`, set the public values as environment variables, then `npx opennextjs-cloudflare build && npx opennextjs-cloudflare deploy` with `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` set.
+
+Limits to watch on the free Workers plan: 10 ms CPU per request (pages are cached in KV to stay under it) and 100,000 requests/day. If either is hit, Workers Paid is US$5/month. `r2.dev` URLs are rate-limited and meant for testing — connect a custom domain to the bucket once the agency domain is on Cloudflare, then update `NEXT_PUBLIC_MEDIA_BASE_URL`.
+
 ## Current live deployment (2026-11-27)
 
 | Item | Value |

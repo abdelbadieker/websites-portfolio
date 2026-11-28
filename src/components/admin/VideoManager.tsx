@@ -279,7 +279,7 @@ export function VideoManager({ initial }: { initial: VideoManagerInitial }) {
             />
             <div className="rounded-xl bg-paper-2 p-3 text-[12.5px] leading-6 text-ink-3">
               <p>
-                <strong>الحد الأقصى للحجم: {maxMB} MB.</strong> الخطة المجانية في Supabase لا تقبل ملفات أكبر من 50 MB.
+                <strong>الحد الأقصى للحجم: {maxMB >= 1024 ? `${(maxMB / 1024).toFixed(maxMB % 1024 ? 1 : 0)} GB` : `${maxMB} MB`}.</strong> يُرفع الفيديو مباشرة إلى التخزين، ويمكن رفع ملفات كبيرة على اتصال جيد.
               </p>
               <p>
                 للحصول على أفضل جودة بحجم مناسب: صيغة MP4 بترميز H.264، دقة 1080p، ومعدل بت بين 4 و6 Mbps (دقيقة واحدة ≈ 30–45 MB).
