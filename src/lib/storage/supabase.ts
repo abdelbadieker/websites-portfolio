@@ -1,6 +1,6 @@
 import "server-only";
 import { createServiceClient } from "@/lib/supabase/admin";
-import { publicMediaUrl } from "@/lib/media";
+import { supabasePublicUrl } from "@/lib/media";
 import type { StorageProvider } from "./index";
 
 export const supabaseStorage: StorageProvider = {
@@ -9,7 +9,7 @@ export const supabaseStorage: StorageProvider = {
   async createSignedUpload(bucket, path) {
     const { data, error } = await createServiceClient().storage.from(bucket).createSignedUploadUrl(path);
     if (error || !data) throw new Error(error?.message ?? "Could not create upload URL");
-    return { uploadUrl: data.signedUrl, token: data.token };
+    return { uploadUrl: data.signedUrl, token: data.token, mode: "form" };
   },
 
   async stat(bucket, path) {
@@ -28,7 +28,7 @@ export const supabaseStorage: StorageProvider = {
 
   async head(bucket, path, bytes) {
     try {
-      const res = await fetch(publicMediaUrl(bucket, path), {
+      const res = await fetch(supabasePublicUrl(bucket, path), {
         headers: { Range: `bytes=0-${bytes - 1}` },
         cache: "no-store",
       });

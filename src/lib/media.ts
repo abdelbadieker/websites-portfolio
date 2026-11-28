@@ -1,11 +1,21 @@
 // Media URL helpers — safe for server and client code (no secrets).
 import type { MediaBucket, MediaRow, PublicImage, ImageDevice } from "@/lib/types";
 
-const base = () => (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, "");
+const supabaseBase = () => (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, "");
+// Public base URL of the R2 bucket (r2.dev or a custom media domain). When set,
+// every media link points there; files keep the same {bucket}/{path} key.
+const mediaBase = () => (process.env.NEXT_PUBLIC_MEDIA_BASE_URL ?? "").replace(/\/$/, "");
+
+const encodePath = (path: string) => path.split("/").map(encodeURIComponent).join("/");
+
+/** URL of a file stored in Supabase Storage (used by the Supabase provider). */
+export function supabasePublicUrl(bucket: MediaBucket | string, path: string): string {
+  return `${supabaseBase()}/storage/v1/object/public/${bucket}/${encodePath(path)}`;
+}
 
 export function publicMediaUrl(bucket: MediaBucket | string, path: string): string {
-  const encoded = path.split("/").map(encodeURIComponent).join("/");
-  return `${base()}/storage/v1/object/public/${bucket}/${encoded}`;
+  const base = mediaBase();
+  return base ? `${base}/${bucket}/${encodePath(path)}` : supabasePublicUrl(bucket, path);
 }
 
 export function mediaUrl(media: Pick<MediaRow, "bucket" | "path"> | null | undefined): string | null {

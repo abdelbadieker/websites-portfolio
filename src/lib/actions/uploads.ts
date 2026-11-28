@@ -33,7 +33,7 @@ const targetSchema = z.object({
  */
 export async function createUploadTarget(
   input: z.input<typeof targetSchema>,
-): Promise<ActionResult<{ uploadUrl: string; path: string }>> {
+): Promise<ActionResult<{ uploadUrl: string; path: string; mode: "form" | "raw" }>> {
   try {
     await requireAdmin();
     const { bucket, folder, mimeType, size } = targetSchema.parse(input);
@@ -46,8 +46,8 @@ export async function createUploadTarget(
     }
     const now = new Date();
     const path = `${folder}/${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}/${randomUUID()}.${EXT[mimeType]}`;
-    const { uploadUrl } = await getStorage().createSignedUpload(bucket, path);
-    return { ok: true, data: { uploadUrl, path } };
+    const { uploadUrl, mode } = await getStorage().createSignedUpload(bucket, path);
+    return { ok: true, data: { uploadUrl, path, mode } };
   } catch (err) {
     return actionError(err);
   }

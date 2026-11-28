@@ -7,7 +7,7 @@ import { createUploadTarget, registerUploadedMedia } from "@/lib/actions/uploads
 import type { MediaFolder, MediaRow } from "@/lib/types";
 
 export const CLIENT_LIMITS = {
-  images: { maxMB: 10, accept: "image/jpeg,image/png,image/webp,image/avif,image/gif,image/x-icon,image/vnd.microsoft.icon" },
+  images: { maxMB: Number(process.env.NEXT_PUBLIC_IMAGE_MAX_MB || 10), accept: "image/jpeg,image/png,image/webp,image/avif,image/gif,image/x-icon,image/vnd.microsoft.icon" },
   videos: { maxMB: Number(process.env.NEXT_PUBLIC_VIDEO_MAX_MB || 50), accept: "video/mp4" },
 } as const;
 
@@ -31,13 +31,28 @@ async function imageSize(file: File): Promise<{ width: number; height: number } 
   }
 }
 
-function putWithProgress(url: string, file: File, onProgress?: (p: number) => void, signal?: AbortSignal) {
+/**
+ * PUT the file to the presigned URL with real progress events.
+ * mode "form": Supabase Storage (multipart form + apikey header)
+ * mode "raw":  S3 / Cloudflare R2 (file bytes as the body, Content-Type set)
+ */
+function putWithProgress(
+  url: string,
+  file: File,
+  mode: "form" | "raw",
+  onProgress?: (p: number) => void,
+  signal?: AbortSignal,
+) {
   return new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("PUT", url);
-    const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-    if (key) xhr.setRequestHeader("apikey", key);
-    xhr.setRequestHeader("x-upsert", "false");
+    if (mode === "form") {
+      const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+      if (key) xhr.setRequestHeader("apikey", key);
+      xhr.setRequestHeader("x-upsert", "false");
+    } else {
+      xhr.setRequestHeader("Content-Type", file.type);
+    }
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) onProgress?.(Math.round((e.loaded / e.total) * 100));
     };
@@ -57,6 +72,10 @@ function putWithProgress(url: string, file: File, onProgress?: (p: number) => vo
     xhr.onerror = () => reject(new Error("انقطع الاتصال أثناء الرفع"));
     xhr.onabort = () => reject(new Error("تم إلغاء الرفع"));
     signal?.addEventListener("abort", () => xhr.abort());
+    if (mode === "raw") {
+      xhr.send(file);
+      return;
+    }
     const body = new FormData();
     body.append("cacheControl", "31536000");
     body.append("", file);
@@ -78,7 +97,7 @@ export async function uploadFile(file: File, opts: UploadOptions): Promise<Media
   if (!target.ok || !target.data) throw new Error(target.ok ? "تعذر تجهيز الرفع" : target.error);
 
   opts.onProgress?.(0);
-  await putWithProgress(target.data.uploadUrl, file, opts.onProgress, opts.signal);
+  await putWithProgress(target.data.uploadUrl, file, target.data.mode, opts.onProgress, opts.signal);
 
   const reg = await registerUploadedMedia({
     bucket: opts.bucket,
