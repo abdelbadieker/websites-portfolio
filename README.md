@@ -1,12 +1,12 @@
 # Arabic Digital Agency Portfolio & Admin Platform
 
-**Live:** https://websites-portfolio-bice.vercel.app
+**Live (Cloudflare Workers):** https://websites-portfolio.abdelbadie-kertimi1212.workers.dev  ·  media on Cloudflare R2  ·  previous host: https://websites-portfolio-bice.vercel.app
 
 Arabic-first (RTL) portfolio and client-acquisition website for an Algerian digital agency, with a private admin dashboard to manage everything without touching code.
 
 - **Public site**: hero, real previous projects with galleries, services, interactive capabilities explorer, visual identity + domain service, live colour/category customizer, process, promotional video (placeholder until uploaded), why us, FAQ, final CTA and inquiry form. WhatsApp is the main conversion channel.
 - **Admin** (`/admin`): overview, projects, media library, promotional video management («إدارة الفيديو التعريفي»), website content, leads inbox, settings, draft preview.
-- **Stack**: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · Lucide · Supabase (Postgres, Auth, Storage) · Zod.
+- **Stack**: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · Lucide · Supabase (Postgres, Auth) · Cloudflare Workers (OpenNext) + R2 media storage · Zod.
 
 ## Quick start
 
