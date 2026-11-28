@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "websites-portfolio",
-  "main": ".open-next/worker.js",
+  "main": "cloudflare/worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "workers_dev": true,
@@ -17,6 +17,10 @@
   "kv_namespaces": [
     // ISR / page cache
     { "binding": "NEXT_INC_CACHE_KV", "id": "e1142a12b9e1424c8c4e9edaa9abf118" }
+  ],
+  "r2_buckets": [
+    // Media files (images/videos) served at /media/* by cloudflare/worker.ts
+    { "binding": "MEDIA", "bucket_name": "portfolio-media" }
   ],
   "d1_databases": [
     // Tag cache for revalidatePath() after admin publishes

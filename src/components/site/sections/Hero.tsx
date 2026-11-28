@@ -92,19 +92,23 @@ export function Hero({ data }: { data: SiteData }) {
           </div>
         </div>
 
-        <div className={cn("rise relative", video && "max-lg:order-1 max-lg:mt-10")} style={{ animationDelay: "150ms" }}>
+        <div className={cn("rise relative min-w-0", video && "max-lg:order-1 max-lg:mt-10")} style={{ animationDelay: "150ms" }}>
           {video ? (
-            /* Promotional video (published in «إدارة الفيديو التعريفي») takes the hero spot. */
-            <div id="video" className="relative mx-auto max-w-[46rem] scroll-mt-24 lg:me-[-3rem] xl:me-[-5rem]">
-              <div className="rounded-[2.4rem] bg-ink p-2 shadow-[0_50px_100px_-45px_rgba(0,0,0,0.55)] ring-1 ring-black/5">
+            /* Promotional video (published in «إدارة الفيديو التعريفي») takes the hero spot.
+               It stays inside its grid column: no negative margins (the decorative
+               mockup below bleeds on purpose; a video must not be clipped). */
+            <div id="video" className="relative mx-auto w-full max-w-[46rem] scroll-mt-24 pt-5">
+              <div className="rounded-[2.4rem] bg-ink p-1.5 shadow-[0_50px_100px_-45px_rgba(0,0,0,0.55)] ring-1 ring-black/5 sm:p-2">
                 <VideoPlayer
                   src={video.url}
                   type={video.mimeType}
                   poster={video.posterUrl}
                   title={video.title || data.content.video.title}
+                  aspectRatio={video.width && video.height ? video.width / video.height : 16 / 9}
+                  posterSizes="(min-width: 1280px) 40rem, (min-width: 1024px) 48vw, 100vw"
                 />
               </div>
-              <div className="absolute -top-5 left-3 flex max-w-[75%] items-center gap-2.5 rounded-2xl border border-line bg-white/90 px-4 py-2.5 text-sm shadow-xl backdrop-blur sm:left-8">
+              <div className="absolute left-3 top-0 flex max-w-[calc(100%-1.5rem)] items-center gap-2.5 rounded-2xl border border-line bg-white/90 px-4 py-2.5 text-sm shadow-xl backdrop-blur sm:left-6 sm:max-w-[75%]">
                 <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-accent-ink">
                   <Play className="size-3.5 translate-x-[-1px] fill-current" />
                 </span>

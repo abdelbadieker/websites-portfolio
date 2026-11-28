@@ -178,6 +178,8 @@ export interface PublicProject {
 export interface PublicVideo {
   url: string;
   mimeType: string;
+  width: number | null;
+  height: number | null;
   posterUrl: string | null;
   title: string | null;
   description: string | null;

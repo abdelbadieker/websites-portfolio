@@ -59,7 +59,7 @@ export function ContactForm({ copy }: { copy: { formTitle: string; successTitle:
         const fd = new FormData(e.currentTarget);
         startTransition(() => action(fd));
       }}
-      className="rounded-[1.75rem] border border-line bg-white p-6 sm:p-8" noValidate>
+      className="min-w-0 rounded-[1.75rem] border border-line bg-white p-6 sm:p-8" noValidate>
       <h3 className="font-display text-2xl">{copy.formTitle}</h3>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <Field label="الاسم الكامل" name="name" required error={err.name} autoComplete="name" />
@@ -68,7 +68,7 @@ export function ContactForm({ copy }: { copy: { formTitle: string; successTitle:
         <Field label="البريد الإلكتروني (اختياري)" name="email" error={err.email} type="email" autoComplete="email" dir="ltr" />
         <Select label="نوع النشاط" name="business_category" options={BUSINESS_CATEGORY_OPTIONS} error={err.business_category} />
         <Select label="الخدمة المطلوبة" name="requested_service" options={SERVICE_OPTIONS} error={err.requested_service} />
-        <label className="grid gap-1.5 sm:col-span-2">
+        <label className="grid min-w-0 gap-1.5 sm:col-span-2">
           <span className="text-sm font-medium">حدّثنا عن مشروعك</span>
           <textarea
             name="message"
@@ -121,7 +121,7 @@ function Field({
   ...rest
 }: { label: string; name: string; error?: string; required?: boolean } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <label className="grid gap-1.5">
+    <label className="grid min-w-0 gap-1.5">
       <span className="text-sm font-medium">
         {label}
         {required && <span className="text-accent"> *</span>}
@@ -131,7 +131,7 @@ function Field({
         required={required}
         aria-invalid={Boolean(error)}
         className={cn(
-          "h-12 rounded-2xl border bg-paper px-4 outline-none transition focus:border-ink focus:bg-white",
+          "h-12 w-full min-w-0 rounded-2xl border bg-paper px-4 outline-none transition focus:border-ink focus:bg-white",
           error ? "border-accent" : "border-line",
         )}
         {...rest}
@@ -153,13 +153,13 @@ function Select({
   error?: string;
 }) {
   return (
-    <label className="grid gap-1.5">
+    <label className="grid min-w-0 gap-1.5">
       <span className="text-sm font-medium">{label}</span>
       <select
         name={name}
         defaultValue=""
         className={cn(
-          "h-12 rounded-2xl border bg-paper px-4 outline-none transition focus:border-ink focus:bg-white",
+          "h-12 w-full min-w-0 rounded-2xl border bg-paper px-4 outline-none transition focus:border-ink focus:bg-white",
           error ? "border-accent" : "border-line",
         )}
       >

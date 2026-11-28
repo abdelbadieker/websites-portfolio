@@ -82,6 +82,8 @@ async function loadVideo(client: SupabaseClient, requirePublished: boolean): Pro
   return {
     url: publicMediaUrl(row.video.bucket, row.video.path),
     mimeType: row.video.mime_type,
+    width: row.video.width,
+    height: row.video.height,
     posterUrl: row.poster ? publicMediaUrl(row.poster.bucket, row.poster.path) : null,
     title: row.title,
     description: row.description,

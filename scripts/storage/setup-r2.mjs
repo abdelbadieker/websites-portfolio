@@ -40,7 +40,7 @@ console.log(`✓ public URL: https://${domain.json.result.domain}`);
 const cors = await api("PUT", `/buckets/${bucket}/cors`, {
   rules: [
     {
-      allowed: { origins, methods: ["GET", "HEAD", "PUT"], headers: ["content-type"] },
+      allowed: { origins, methods: ["GET", "HEAD", "PUT"], headers: ["content-type", "cache-control"] },
       exposeHeaders: ["ETag", "Content-Length"],
       maxAgeSeconds: 3600,
     },

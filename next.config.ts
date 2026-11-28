@@ -5,9 +5,14 @@ import type { NextConfig } from "next";
 const storagePattern = { protocol: "https" as const, hostname: "**.supabase.co", pathname: "/storage/v1/object/public/**" };
 // Cloudflare R2 public bucket (r2.dev) and, when configured, a custom media domain.
 const r2Pattern = { protocol: "https" as const, hostname: "**.r2.dev" };
-const mediaHost = (() => {
+// Custom media origin (e.g. the site's own /media route on Cloudflare), limited to its path.
+const mediaPattern = (() => {
   try {
-    return process.env.NEXT_PUBLIC_MEDIA_BASE_URL ? new URL(process.env.NEXT_PUBLIC_MEDIA_BASE_URL).hostname : null;
+    const base = process.env.NEXT_PUBLIC_MEDIA_BASE_URL;
+    if (!base) return null;
+    const u = new URL(base);
+    if (u.hostname.endsWith(".r2.dev")) return null;
+    return { protocol: "https" as const, hostname: u.hostname, pathname: `${u.pathname.replace(/\/$/, "")}/**` };
   } catch {
     return null;
   }
@@ -26,7 +31,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       storagePattern,
       r2Pattern,
-      ...(mediaHost && !mediaHost.endsWith(".r2.dev") ? [{ protocol: "https" as const, hostname: mediaHost }] : []),
+      ...(mediaPattern ? [mediaPattern] : []),
     ],
     formats: ["image/avif", "image/webp"],
     // Local dev only: NAT64 networks resolve Supabase to 64:ff9b::/96, which the

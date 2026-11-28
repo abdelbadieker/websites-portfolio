@@ -19,7 +19,23 @@ export interface UploadOptions {
   signal?: AbortSignal;
 }
 
-async function imageSize(file: File): Promise<{ width: number; height: number } | null> {
+/** Pixel size of an image, or of a video (read from its metadata, no full decode). */
+async function mediaSize(file: File): Promise<{ width: number; height: number } | null> {
+  if (file.type.startsWith("video/")) {
+    const url = URL.createObjectURL(file);
+    try {
+      return await new Promise((resolve) => {
+        const v = document.createElement("video");
+        v.preload = "metadata";
+        v.onloadedmetadata = () => resolve(v.videoWidth && v.videoHeight ? { width: v.videoWidth, height: v.videoHeight } : null);
+        v.onerror = () => resolve(null);
+        setTimeout(() => resolve(null), 8000);
+        v.src = url;
+      });
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
   if (!file.type.startsWith("image/") || file.type.includes("icon")) return null;
   try {
     const bmp = await createImageBitmap(file);
@@ -52,6 +68,8 @@ function putWithProgress(
       xhr.setRequestHeader("x-upsert", "false");
     } else {
       xhr.setRequestHeader("Content-Type", file.type);
+      // Keys are unique (UUID), so files never change: let browsers/CDN cache them for a year.
+      xhr.setRequestHeader("Cache-Control", "public, max-age=31536000, immutable");
     }
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) onProgress?.(Math.round((e.loaded / e.total) * 100));
@@ -92,7 +110,7 @@ export async function uploadFile(file: File, opts: UploadOptions): Promise<Media
   if (file.size > limit.maxMB * 1024 * 1024) {
     throw new Error(`الحد الأقصى لحجم الملف هو ${limit.maxMB} MB`);
   }
-  const dims = await imageSize(file);
+  const dims = await mediaSize(file);
   const target = await createUploadTarget({ bucket: opts.bucket, folder: opts.folder, mimeType: file.type, size: file.size });
   if (!target.ok || !target.data) throw new Error(target.ok ? "تعذر تجهيز الرفع" : target.error);
 
