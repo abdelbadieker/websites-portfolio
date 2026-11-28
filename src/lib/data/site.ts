@@ -109,6 +109,10 @@ export const getPublishedSiteData = cache(async (): Promise<SiteData> => {
     return { ...config, projects, video, mode: "published" };
   } catch (err) {
     console.error("[site] failed to load published data", err);
+    // In production, fail the render instead of caching an empty page: ISR then
+    // keeps serving the last good version, and a build stops rather than
+    // shipping a homepage without projects. Dev keeps the friendly fallback.
+    if (process.env.NODE_ENV === "production") throw err;
     return fallback("published");
   }
 });
